@@ -1,0 +1,79 @@
+.hero {
+  display: grid;
+  gap: var(--space-l);
+  max-width: var(--width-wide);
+  margin-inline: auto;
+  padding: var(--space-xl) var(--gutter) var(--space-section);
+}
+
+.withImage {
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .withImage {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: var(--space-xl);
+  }
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-size: var(--step-5);
+  font-weight: 700;
+  font-variation-settings: 'wdth' 85;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+  max-width: 14ch;
+  text-wrap: balance;
+}
+
+.intro {
+  margin-top: var(--space-m);
+  font-size: var(--step-1);
+  color: var(--color-muted);
+  max-width: 46ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin-top: var(--space-l);
+}
+
+.actions:empty {
+  display: none;
+}
+
+.media {
+  position: relative;
+}
+
+/* A block of lichen green offset behind the photo: the one decorative gesture on the page. */
+.media::before {
+  content: '';
+  position: absolute;
+  inset: var(--space-m) calc(-1 * var(--space-m)) calc(-1 * var(--space-m)) var(--space-m);
+  background: var(--color-lichen);
+  border-radius: 0 0 var(--radius-organic) 0;
+}
+
+.image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 0 var(--radius-organic) 0 0;
+}
+
+@media (max-width: 959px) {
+  .image {
+    aspect-ratio: 4 / 3;
+  }
+
+  .media {
+    margin-right: var(--space-m);
+  }
+}

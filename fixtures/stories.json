@@ -1,0 +1,595 @@
+[
+  {
+    "id": 1,
+    "uuid": "00000000-0000-4000-8000-000000000001",
+    "name": "Site settings",
+    "slug": "site-settings",
+    "full_slug": "site-settings",
+    "first_published_at": "2026-09-01T09:00:00.000Z",
+    "published_at": "2026-09-01T09:00:00.000Z",
+    "content": {
+      "_uid": "uid-7",
+      "component": "site_config",
+      "site_name": "Designed for Life",
+      "navigation": [
+        {
+          "_uid": "uid-1",
+          "component": "nav_link",
+          "label": "Coaching",
+          "link": {
+            "linktype": "story",
+            "cached_url": "coaching",
+            "url": ""
+          }
+        },
+        {
+          "_uid": "uid-2",
+          "component": "nav_link",
+          "label": "About",
+          "link": {
+            "linktype": "story",
+            "cached_url": "about",
+            "url": ""
+          }
+        },
+        {
+          "_uid": "uid-3",
+          "component": "nav_link",
+          "label": "Blog",
+          "link": {
+            "linktype": "story",
+            "cached_url": "blog/",
+            "url": ""
+          }
+        },
+        {
+          "_uid": "uid-4",
+          "component": "nav_link",
+          "label": "Contact",
+          "link": {
+            "linktype": "story",
+            "cached_url": "contact",
+            "url": ""
+          }
+        }
+      ],
+      "footer_text": "Holistic health and exercise coaching: strength, pain relief and stress management, online and one to one.",
+      "footer_links": [
+        {
+          "_uid": "uid-5",
+          "component": "nav_link",
+          "label": "Instagram",
+          "link": {
+            "linktype": "url",
+            "url": "https://www.instagram.com/",
+            "cached_url": "https://www.instagram.com/"
+          }
+        },
+        {
+          "_uid": "uid-6",
+          "component": "nav_link",
+          "label": "Contact",
+          "link": {
+            "linktype": "story",
+            "cached_url": "contact",
+            "url": ""
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "uuid": "00000000-0000-4000-8000-000000000002",
+    "name": "Home",
+    "slug": "home",
+    "full_slug": "home",
+    "first_published_at": "2026-09-01T09:00:00.000Z",
+    "published_at": "2026-09-01T09:00:00.000Z",
+    "content": {
+      "_uid": "uid-19",
+      "component": "page",
+      "seo_title": "Designed for Life | Holistic health and fitness coaching",
+      "seo_description": "Personal training programmes, one to one coaching and accountability groups with a holistic, natural approach to health and fitness.",
+      "body": [
+        {
+          "_uid": "uid-8",
+          "component": "hero",
+          "headline": "Step into your full potential",
+          "intro": "Whether you want to change how you look and feel, live without pain or build healthier habits, we create a personalised programme to help you get there.",
+          "image": {
+            "id": null,
+            "filename": ""
+          },
+          "primary_label": "Discuss your programme",
+          "primary_link": {
+            "linktype": "story",
+            "cached_url": "contact",
+            "url": ""
+          },
+          "secondary_label": "How coaching works",
+          "secondary_link": {
+            "linktype": "story",
+            "cached_url": "coaching",
+            "url": ""
+          }
+        },
+        {
+          "_uid": "uid-12",
+          "component": "services",
+          "heading": "A programme adapted to you",
+          "intro": "We take your current abilities and goals into account, from strength training and rehabilitation to eating for performance and stress management.",
+          "tone": "light",
+          "items": [
+            {
+              "_uid": "uid-9",
+              "component": "service",
+              "title": "Strength training",
+              "summary": "We lose muscle mass as we age. A simple programme keeps you strong, improves your shape and builds the specific strength you want.",
+              "link_label": "Read more",
+              "link": {
+                "linktype": "story",
+                "cached_url": "coaching",
+                "url": ""
+              }
+            },
+            {
+              "_uid": "uid-10",
+              "component": "service",
+              "title": "Pain relief",
+              "summary": "Pain is not something you have to live with. Targeted exercises can ease, and often remove, problems like lower back pain.",
+              "link_label": "Read more",
+              "link": {
+                "linktype": "story",
+                "cached_url": "coaching",
+                "url": ""
+              }
+            },
+            {
+              "_uid": "uid-11",
+              "component": "service",
+              "title": "Stress management",
+              "summary": "Build daily habits and routines that lower stress, plus practical tools for handling the harder moments.",
+              "link_label": "Read more",
+              "link": {
+                "linktype": "story",
+                "cached_url": "coaching",
+                "url": ""
+              }
+            }
+          ]
+        },
+        {
+          "_uid": "uid-16",
+          "component": "testimonials",
+          "heading": "What clients say",
+          "tone": "tinted",
+          "items": [
+            {
+              "_uid": "uid-13",
+              "component": "testimonial",
+              "quote": "Six months in, my back pain has gone and I'm lifting more than I did in my twenties.",
+              "name": "Sarah",
+              "detail": "Strength programme"
+            },
+            {
+              "_uid": "uid-14",
+              "component": "testimonial",
+              "quote": "The weekly check-ins kept me honest. I finally have a routine that sticks.",
+              "name": "James",
+              "detail": "Accountability group"
+            },
+            {
+              "_uid": "uid-15",
+              "component": "testimonial",
+              "quote": "I came for fitness and left sleeping better and far less anxious.",
+              "name": "Priya",
+              "detail": "One to one coaching"
+            }
+          ]
+        },
+        {
+          "_uid": "uid-17",
+          "component": "latest_posts",
+          "heading": "Latest from the blog",
+          "count": "3",
+          "tone": "light"
+        },
+        {
+          "_uid": "uid-18",
+          "component": "newsletter_signup",
+          "heading": "Healthy advice, once a week",
+          "text": "Short, practical tips on movement, food and stress, straight to your inbox.",
+          "button_label": "Sign me up",
+          "form_action": "https://app.kit.com/forms/0000000/subscriptions",
+          "tone": "dark"
+        }
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "uuid": "00000000-0000-4000-8000-000000000003",
+    "name": "Coaching",
+    "slug": "coaching",
+    "full_slug": "coaching",
+    "first_published_at": "2026-09-01T09:00:00.000Z",
+    "published_at": "2026-09-01T09:00:00.000Z",
+    "content": {
+      "_uid": "uid-22",
+      "component": "page",
+      "seo_description": "Personal training programmes, one to one coaching and accountability groups.",
+      "body": [
+        {
+          "_uid": "uid-20",
+          "component": "text_image",
+          "heading": "Coaching that fits your life",
+          "body": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Every programme starts with a conversation about where you are now and where you want to be."
+                  }
+                ]
+              },
+              {
+                "type": "bullet_list",
+                "content": [
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Personal training programme you can follow anywhere"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "One to one coaching sessions online"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "list_item",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Accountability groups to keep you on track"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "image": {
+            "id": null,
+            "filename": ""
+          },
+          "image_position": "right",
+          "tone": "light"
+        },
+        {
+          "_uid": "uid-21",
+          "component": "call_to_action",
+          "heading": "Not sure where to start?",
+          "text": "Book a free call and we'll work out the right approach together.",
+          "button_label": "Get in touch",
+          "button_link": {
+            "linktype": "story",
+            "cached_url": "contact",
+            "url": ""
+          },
+          "tone": "tinted"
+        }
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "uuid": "00000000-0000-4000-8000-000000000004",
+    "name": "About",
+    "slug": "about",
+    "full_slug": "about",
+    "first_published_at": "2026-09-01T09:00:00.000Z",
+    "published_at": "2026-09-01T09:00:00.000Z",
+    "content": {
+      "_uid": "uid-24",
+      "component": "page",
+      "body": [
+        {
+          "_uid": "uid-23",
+          "component": "rich_text",
+          "body": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "A holistic and natural approach"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Our approach takes in movement, nutrition, stress and rest, because real change comes from looking after the whole person."
+                  }
+                ]
+              }
+            ]
+          },
+          "tone": "light"
+        }
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "uuid": "00000000-0000-4000-8000-000000000005",
+    "name": "Contact",
+    "slug": "contact",
+    "full_slug": "contact",
+    "first_published_at": "2026-09-01T09:00:00.000Z",
+    "published_at": "2026-09-01T09:00:00.000Z",
+    "content": {
+      "_uid": "uid-26",
+      "component": "page",
+      "seo_description": "Get in touch to discuss your personalised programme.",
+      "body": [
+        {
+          "_uid": "uid-25",
+          "component": "contact_form",
+          "heading": "Get in touch",
+          "text": "Tell us a little about your goals and we'll reply within two working days.",
+          "button_label": "Send message",
+          "tone": "light"
+        }
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "uuid": "00000000-0000-4000-8000-000000000006",
+    "name": "Thank you",
+    "slug": "thank-you",
+    "full_slug": "thank-you",
+    "first_published_at": "2026-09-01T09:00:00.000Z",
+    "published_at": "2026-09-01T09:00:00.000Z",
+    "content": {
+      "_uid": "uid-28",
+      "component": "page",
+      "body": [
+        {
+          "_uid": "uid-27",
+          "component": "rich_text",
+          "body": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Thanks for getting in touch"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Your message is on its way. We'll reply within two working days."
+                  }
+                ]
+              }
+            ]
+          },
+          "tone": "light"
+        }
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "uuid": "00000000-0000-4000-8000-000000000007",
+    "name": "Blog",
+    "slug": "blog",
+    "full_slug": "blog/",
+    "first_published_at": "2026-09-01T09:00:00.000Z",
+    "published_at": "2026-09-01T09:00:00.000Z",
+    "content": {
+      "_uid": "uid-31",
+      "component": "page",
+      "seo_description": "Practical articles on strength, pain relief, nutrition and stress.",
+      "body": [
+        {
+          "_uid": "uid-29",
+          "component": "latest_posts",
+          "heading": "Articles",
+          "count": "all",
+          "tone": "light"
+        },
+        {
+          "_uid": "uid-30",
+          "component": "newsletter_signup",
+          "heading": "Healthy advice, once a week",
+          "text": "Short, practical tips on movement, food and stress, straight to your inbox.",
+          "button_label": "Sign me up",
+          "form_action": "https://app.kit.com/forms/0000000/subscriptions",
+          "tone": "dark"
+        }
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "uuid": "00000000-0000-4000-8000-000000000008",
+    "name": "Why strength matters as we age",
+    "slug": "why-strength-matters",
+    "full_slug": "blog/why-strength-matters",
+    "first_published_at": "2026-08-14T08:00:00.000Z",
+    "published_at": "2026-08-14T08:00:00.000Z",
+    "content": {
+      "_uid": "uid-32",
+      "component": "post",
+      "title": "Why strength matters as we age",
+      "excerpt": "Muscle mass declines from our thirties. Here's how a little strength work goes a long way.",
+      "cover_image": {
+        "id": null,
+        "filename": ""
+      },
+      "published_on": "2026-08-14 08:00",
+      "body": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "From our thirties onwards we gradually lose muscle. The good news is that it responds to training at any age."
+              }
+            ]
+          },
+          {
+            "type": "heading",
+            "attrs": {
+              "level": 2
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Start simple"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Two short sessions a week built around squats, pushes and pulls are enough to make a difference."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": 9,
+    "uuid": "00000000-0000-4000-8000-000000000009",
+    "name": "Three habits for lower stress",
+    "slug": "three-habits-for-lower-stress",
+    "full_slug": "blog/three-habits-for-lower-stress",
+    "first_published_at": "2026-09-02T08:00:00.000Z",
+    "published_at": "2026-09-02T08:00:00.000Z",
+    "content": {
+      "_uid": "uid-33",
+      "component": "post",
+      "title": "Three habits for lower stress",
+      "excerpt": "Small daily routines that make a big difference to how you handle pressure.",
+      "cover_image": {
+        "id": null,
+        "filename": ""
+      },
+      "published_on": "2026-09-02 08:00",
+      "body": {
+        "type": "doc",
+        "content": [
+          {
+            "type": "paragraph",
+            "content": [
+              {
+                "type": "text",
+                "text": "Stress is part of modern life, but how we respond to it can be trained."
+              }
+            ]
+          },
+          {
+            "type": "bullet_list",
+            "content": [
+              {
+                "type": "list_item",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "A ten-minute walk outside each morning"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "list_item",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "A fixed time to stop work"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "list_item",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Three slow breaths before you reply to anything urgent"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+]

@@ -1,0 +1,32 @@
+.grid {
+  display: grid;
+  gap: var(--space-l);
+  align-items: center;
+}
+
+.copy {
+  max-width: var(--width-prose);
+}
+
+.copy > * + * {
+  margin-top: var(--space-m);
+}
+
+.image {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+@media (min-width: 960px) {
+  .imageRight,
+  .imageLeft {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+  }
+
+  .imageLeft .image {
+    order: -1;
+  }
+}

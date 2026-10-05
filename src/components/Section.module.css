@@ -1,0 +1,34 @@
+.section {
+  padding-block: var(--space-section);
+}
+
+.light {
+  background: var(--color-chalk);
+  color: var(--color-ink);
+}
+
+.tinted {
+  background: var(--color-mist);
+  color: var(--color-ink);
+}
+
+.dark {
+  background: var(--color-ink);
+  color: var(--color-chalk);
+  --color-link: var(--color-lichen-light);
+  --color-muted: var(--color-mist-strong);
+}
+
+.wide,
+.narrow {
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.wide {
+  max-width: var(--width-wide);
+}
+
+.narrow {
+  max-width: var(--width-prose);
+}
