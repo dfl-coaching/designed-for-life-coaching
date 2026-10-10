@@ -7,12 +7,12 @@ Next.js static site with Storyblok as the CMS, hosted free on Cloudflare Pages. 
 ```
 Storyblok (content + visual editor)
    │  publish ──► webhook ──► Cloudflare Pages: production build (published content)
-   │  save    ──► webhook ──► Cloudflare Pages: preview build (draft content, noindex)*
+   │  publish ──► webhook ──► Cloudflare Pages: preview build (draft content, noindex)*
    │
    └─ visual editor loads the preview build in an iframe; edits appear live as the coach types
 ```
 
-\* See step 3 under setup.
+\* Storyblok has no "story saved" webhook, so brand-new pages reach the preview build via a manual refresh. See step 3 under setup.
 
 The block library lives in code (`src/lib/storyblok/schema.ts`). That one file drives both the Storyblok components (`npm run schema:push`) and the TypeScript types for every block, so the CMS and the code cannot drift apart silently.
 
@@ -60,7 +60,7 @@ Point the custom domain at the production project. In each project, under Settin
 
 ### 3. Wire Storyblok to the builds
 
-- Settings > Webhooks: on **Story published / unpublished / deleted**, call the production deploy hook. If the webhook list offers a **Story saved** event, point it at the preview deploy hook. If not, use a Cloudflare cron or rebuild the preview manually after creating a page. Check the events available on Starter when you set this up, because I couldn't confirm them.
+- Settings > Webhooks: on the story events **published, unpublished, deleted, moved**, call the production deploy hook, and add a second webhook with the same events calling the preview deploy hook. Storyblok has no "story saved" event, so for brand-new pages install the Task Manager app and create a "Refresh preview" task that POSTs to the preview deploy hook.
 - Settings > Visual Editor: set the default environment to the preview project's URL (for example `https://designed-for-life-preview.pages.dev/`).
 - Content > each story > Config: set the *Real path* for `home` to `/`.
 
