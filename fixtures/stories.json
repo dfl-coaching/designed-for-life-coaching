@@ -201,7 +201,7 @@
           "heading": "Healthy advice, once a week",
           "text": "Short, practical tips on movement, food and stress, straight to your inbox.",
           "button_label": "Sign me up",
-          "form_action": "https://app.kit.com/forms/0000000/subscriptions",
+          "form_action": "https://assets.mailerlite.com/jsonp/000000/forms/000000000000000000/subscribe",
           "tone": "dark"
         }
       ]
@@ -450,7 +450,7 @@
           "heading": "Healthy advice, once a week",
           "text": "Short, practical tips on movement, food and stress, straight to your inbox.",
           "button_label": "Sign me up",
-          "form_action": "https://app.kit.com/forms/0000000/subscriptions",
+          "form_action": "https://assets.mailerlite.com/jsonp/000000/forms/000000000000000000/subscribe",
           "tone": "dark"
         }
       ]

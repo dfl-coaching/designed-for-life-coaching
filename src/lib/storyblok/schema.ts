@@ -195,7 +195,12 @@ export const blocks = {
       form_action: {
         type: 'text',
         required: true,
-        description: 'Form URL from Kit or Mailchimp. Set up once; you should not need to change it.',
+        description: 'Form URL from MailerLite (or Kit or Mailchimp). Set up once; you should not need to change it.',
+      },
+      success_message: {
+        type: 'text',
+        maxLength: 160,
+        description: 'Shown after someone signs up with MailerLite. Leave empty for the default thank-you message.',
       },
       tone,
     },

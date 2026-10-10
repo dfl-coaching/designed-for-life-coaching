@@ -67,7 +67,7 @@ Point the custom domain at the production project. In each project, under Settin
 ### 4. Forms
 
 - **Contact:** sign up at web3forms.com with the coach's email and put the access key in `NEXT_PUBLIC_WEB3FORMS_KEY`. Submissions go to that inbox, then redirect to `/thank-you/`. If the key is missing, the contact block hides itself rather than showing a broken form.
-- **Newsletter:** create a form in Kit (or Mailchimp) and paste its form action URL into the *Newsletter signup* block. The correct field name is picked automatically.
+- **Newsletter:** paste the signup form's action URL from MailerLite (Forms > Embedded forms > HTML code) into the *Newsletter signup* block. The provider is detected from the URL. MailerLite forms are sent in the background and confirmed inline, with the message set in the block's *Success message* field. Kit and Mailchimp URLs post normally and follow the provider's redirect. After pulling this change, run `npm run schema:push` to add the *Success message* field.
 
 ## Known trade-offs
 

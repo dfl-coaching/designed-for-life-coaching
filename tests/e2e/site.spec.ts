@@ -49,6 +49,57 @@ test('newsletter form posts to the configured provider', async ({ page }) => {
   await expect(form.getByLabel('Email address')).toHaveAttribute('type', 'email');
 });
 
+test.describe('newsletter signup (MailerLite)', () => {
+  const MAILERLITE = 'https://assets.mailerlite.com/**';
+
+  test('sends in the background and confirms inline', async ({ page }) => {
+    const bodies: string[] = [];
+    await page.route(MAILERLITE, async (route) => {
+      bodies.push(route.request().postData() ?? '');
+      await route.fulfill({ status: 200, contentType: 'application/json', body: '{"success":true}' });
+    });
+    await page.goto('/');
+    const form = page.getByRole('form', { name: /healthy advice/i });
+
+    await form.getByLabel('Email address').fill('reader@example.com');
+    await form.getByRole('button', { name: 'Sign me up' }).click();
+
+    await expect(page.getByRole('status').filter({ hasText: /check your inbox/i })).toBeVisible();
+    await expect(form).toBeHidden();
+    expect(bodies).toHaveLength(1);
+    expect(bodies[0]).toContain('name="fields[email]"');
+    expect(bodies[0]).toContain('reader@example.com');
+  });
+
+  test('keeps the form and explains when sending fails', async ({ page }) => {
+    await page.route(MAILERLITE, (route) => route.abort('internetdisconnected'));
+    await page.goto('/');
+    const form = page.getByRole('form', { name: /healthy advice/i });
+
+    await form.getByLabel('Email address').fill('reader@example.com');
+    await form.getByRole('button', { name: 'Sign me up' }).click();
+
+    await expect(page.getByRole('status').filter({ hasText: /didn.t go through/i })).toBeVisible();
+    await expect(form.getByRole('button', { name: 'Sign me up' })).toBeEnabled();
+  });
+
+  test('does not send an invalid email address', async ({ page }) => {
+    let sent = false;
+    await page.route(MAILERLITE, (route) => {
+      sent = true;
+      return route.abort();
+    });
+    await page.goto('/');
+    const form = page.getByRole('form', { name: /healthy advice/i });
+
+    await form.getByLabel('Email address').fill('not-an-email');
+    await form.getByRole('button', { name: 'Sign me up' }).click();
+
+    await expect(form.getByLabel('Email address')).toHaveJSProperty('validity.valid', false);
+    expect(sent).toBe(false);
+  });
+});
+
 test('skip link moves keyboard users past the header', async ({ page }) => {
   await page.goto('/');
   await page.keyboard.press('Tab');

@@ -51,3 +51,22 @@
   flex: 1 1 16rem;
   width: auto;
 }
+
+.success,
+.error {
+  font-weight: 700;
+}
+
+.error {
+  padding-left: var(--space-s);
+  border-left: 4px solid #b3261e;
+}
+
+/* The status line stays in the page for screen readers but takes no space until it speaks. */
+.success:empty,
+.error:empty {
+  display: block;
+  height: 0;
+  padding: 0;
+  border: 0;
+}

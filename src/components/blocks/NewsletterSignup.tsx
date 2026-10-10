@@ -1,12 +1,12 @@
-import { isSafeFormAction, newsletterEmailField } from '@/lib/forms';
+import { DEFAULT_NEWSLETTER_SUCCESS, isSafeFormAction, newsletterFormSpec } from '@/lib/forms';
 import { Section, headingId } from '../Section';
+import { NewsletterForm } from './NewsletterForm';
 import type { BlockProps } from './types';
 import styles from './Panel.module.css';
 
-/** Posts straight to Kit or Mailchimp. Plain HTML, so it works without JavaScript. */
+/** Signup form for MailerLite, Kit or Mailchimp, chosen from the form URL. */
 export function NewsletterSignup({ blok }: BlockProps<'newsletter_signup'>) {
   if (!isSafeFormAction(blok.form_action)) return null;
-  const inputId = `email-${blok._uid}`;
 
   return (
     <Section blok={blok} tone={blok.tone} width="narrow" labelledBy={headingId(blok)}>
@@ -15,24 +15,14 @@ export function NewsletterSignup({ blok }: BlockProps<'newsletter_signup'>) {
           {blok.heading}
         </h2>
         {blok.text && <p className="lead">{blok.text}</p>}
-        <form action={blok.form_action} method="post" className={styles.inlineForm}>
-          <label htmlFor={inputId} className={styles.label}>
-            Email address
-          </label>
-          <div className={styles.inlineRow}>
-            <input
-              id={inputId}
-              name={newsletterEmailField(blok.form_action)}
-              type="email"
-              autoComplete="email"
-              required
-              className={styles.input}
-            />
-            <button type="submit" className="button button-primary">
-              {blok.button_label}
-            </button>
-          </div>
-        </form>
+        <NewsletterForm
+          action={blok.form_action}
+          spec={newsletterFormSpec(blok.form_action)}
+          inputId={`email-${blok._uid}`}
+          labelledBy={headingId(blok)}
+          buttonLabel={blok.button_label}
+          successMessage={blok.success_message || DEFAULT_NEWSLETTER_SUCCESS}
+        />
       </div>
     </Section>
   );

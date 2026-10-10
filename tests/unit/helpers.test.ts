@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { readConfig } from '@/lib/config';
-import { isSafeFormAction, newsletterEmailField } from '@/lib/forms';
+import { isSafeFormAction, newsletterFormSpec, submitInBackground } from '@/lib/forms';
 import { responsiveImage } from '@/lib/storyblok/image';
 
 describe('responsiveImage', () => {
@@ -37,12 +37,21 @@ describe('responsiveImage', () => {
 });
 
 describe('newsletter forms', () => {
+  it('uses MailerLite\'s field names and confirms inline', () => {
+    expect(newsletterFormSpec('https://assets.mailerlite.com/jsonp/123/forms/456/subscribe')).toEqual({
+      provider: 'mailerlite',
+      emailField: 'fields[email]',
+      hiddenFields: { 'ml-submit': '1', anticsrf: 'true' },
+      confirmsInline: true,
+    });
+  });
+
   it.each([
-    ['https://example.us21.list-manage.com/subscribe/post?u=1&id=2', 'EMAIL'],
-    ['https://app.kit.com/forms/123/subscriptions', 'email_address'],
-    ['not a url', 'email_address'],
-  ])('uses the right email field name for %s', (action, field) => {
-    expect(newsletterEmailField(action)).toBe(field);
+    ['https://example.us21.list-manage.com/subscribe/post?u=1&id=2', 'mailchimp', 'EMAIL'],
+    ['https://app.kit.com/forms/123/subscriptions', 'kit', 'email_address'],
+    ['not a url', 'kit', 'email_address'],
+  ])('lets %s redirect as usual', (action, provider, emailField) => {
+    expect(newsletterFormSpec(action)).toMatchObject({ provider, emailField, hiddenFields: {}, confirmsInline: false });
   });
 
   it.each([
@@ -52,6 +61,24 @@ describe('newsletter forms', () => {
     [undefined, false],
   ])('only accepts https form actions: %s', (action, safe) => {
     expect(isSafeFormAction(action)).toBe(safe);
+  });
+});
+
+describe('submitInBackground', () => {
+  const action = 'https://assets.mailerlite.com/jsonp/123/forms/456/subscribe';
+
+  it('posts the form without leaving the page and reports success', async () => {
+    const fetchFn = vi.fn<typeof fetch>().mockResolvedValue(new Response(null, { status: 200 }));
+    const body = new FormData();
+    body.set('fields[email]', 'coach@example.com');
+
+    await expect(submitInBackground(action, body, fetchFn)).resolves.toBe('success');
+    expect(fetchFn).toHaveBeenCalledWith(action, { method: 'POST', body, mode: 'no-cors' });
+  });
+
+  it('reports an error when the request cannot be sent', async () => {
+    const fetchFn = vi.fn<typeof fetch>().mockRejectedValue(new TypeError('Failed to fetch'));
+    await expect(submitInBackground(action, new FormData(), fetchFn)).resolves.toBe('error');
   });
 });
 
