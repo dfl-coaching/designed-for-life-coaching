@@ -1,7 +1,7 @@
 import { storyblokEditable } from '@storyblok/js';
 import type { BlockOf, RenderContext, Story } from '@/lib/storyblok/types';
 import { BlockRenderer } from './BlockRenderer';
-import { Img, RichText, formatDate } from './primitives';
+import { Img, RichText } from './primitives';
 import styles from './StoryView.module.css';
 
 type StoryViewProps = {
@@ -20,11 +20,14 @@ export function StoryView({ story, ctx, inEditor = false }: StoryViewProps) {
     const opensWithHero = content.body?.[0]?.component === 'hero';
     return (
       <div {...storyblokEditable(content)}>
-        {!opensWithHero && (
-          <header className={styles.pageHeader}>
-            <h1 className={styles.title}>{story.name}</h1>
-          </header>
-        )}
+        {!opensWithHero &&
+          (content.hide_title ? (
+            <h1 className="visually-hidden">{story.name}</h1>
+          ) : (
+            <header className={styles.pageHeader}>
+              <h1 className={styles.title}>{story.name}</h1>
+            </header>
+          ))}
         <BlockRenderer bloks={content.body} ctx={ctx} showUnknown={inEditor} />
       </div>
     );
@@ -42,11 +45,6 @@ function PostView({ post, ctx }: { post: BlockOf<'post'>; ctx: RenderContext }) 
           All articles
         </a>
         <h1 className={styles.title}>{post.title}</h1>
-        {post.published_on && (
-          <time dateTime={post.published_on.replace(' ', 'T')} className={styles.date}>
-            {formatDate(post.published_on)}
-          </time>
-        )}
       </header>
       <Img asset={post.cover_image} sizes="(min-width: 860px) 52rem, 100vw" className={styles.cover} priority />
       <RichText doc={post.body} className={`prose ${styles.body}`} />

@@ -2,20 +2,23 @@
   margin-bottom: var(--space-l);
 }
 
+/* Grid layout: a swipeable row on phones, a grid on larger screens. */
 .strip {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: min(85%, 26rem);
   gap: var(--space-m);
-  padding: 0 0 var(--space-s);
-  margin: 0;
+  /* Room around the cards so their shadows aren't clipped by the scroll area. */
+  padding: var(--space-xs) var(--space-2xs) var(--space-l);
+  margin: 0 calc(var(--space-2xs) * -1);
   list-style: none;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
 }
 
-.strip:focus-visible {
+.strip:focus-visible,
+.viewport:focus-visible {
   outline-offset: 6px;
 }
 
@@ -31,15 +34,31 @@
   scroll-snap-align: start;
 }
 
+/* The card */
 .figure {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
   margin: 0;
   padding: var(--space-l);
-  background: var(--color-chalk);
-  color: var(--color-ink);
+  background: var(--color-card);
+  color: var(--color-text);
+  border: 2px solid var(--card-edge);
   border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+}
+
+/* A short amber rule at the top of each card. */
+.figure::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: var(--space-l);
+  width: 3rem;
+  height: 4px;
+  background: var(--color-amber);
+  border-radius: 0 0 2px 2px;
 }
 
 .quote {
@@ -80,4 +99,93 @@
   display: block;
   font-size: var(--step--1);
   color: var(--color-muted);
+}
+
+/* Moving strip ---------------------------------------------------------------- */
+
+.carousel {
+  display: grid;
+  gap: var(--space-s);
+}
+
+.pause {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-height: 2.75rem;
+  padding: 0 var(--space-s);
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-text);
+  background: transparent;
+  border: 2px solid var(--color-border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.pause:hover {
+  border-color: var(--color-text);
+}
+
+/* Until JavaScript runs (or with reduced motion) the strip is a plain swipeable row. */
+.viewport {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  /* Room for the card shadows; the strip clips anything outside it. */
+  padding: var(--space-xs) var(--space-2xs) var(--space-l);
+}
+
+.track {
+  display: flex;
+  gap: var(--space-m);
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slide {
+  flex: 0 0 auto;
+  width: min(80vw, 24rem);
+  scroll-snap-align: start;
+}
+
+.copy {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carousel[data-enhanced] .viewport {
+    overflow: hidden;
+    scroll-snap-type: none;
+    /* Soft fade at both edges so cards glide in and out. */
+    mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  }
+
+  .carousel[data-enhanced] .copy {
+    display: block;
+  }
+
+  /* Left to right: start shifted by one full set, move back to zero, repeat. */
+  .carousel[data-enhanced] .track {
+    /* Speed stays the same however many stories there are: about 10 seconds per card. */
+    animation: glide calc(var(--story-count, 4) * 10s) linear infinite;
+  }
+
+  .carousel[data-paused] .track,
+  .carousel[data-enhanced] .viewport:hover .track,
+  .carousel[data-enhanced] .viewport:focus-within .track,
+  .carousel[data-enhanced] .viewport:focus .track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes glide {
+  from {
+    transform: translateX(calc(-50% - var(--space-m) / 2));
+  }
+  to {
+    transform: translateX(0);
+  }
 }

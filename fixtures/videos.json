@@ -1,0 +1,89 @@
+[
+  {
+    "id": 9001,
+    "uuid": "video-eldoa-lower-back",
+    "name": "ELDOA for lower back relief",
+    "slug": "eldoa-lower-back",
+    "full_slug": "videos/eldoa-lower-back",
+    "first_published_at": "2026-11-03T09:00:00.000Z",
+    "published_at": "2026-11-03T09:00:00.000Z",
+    "content": {
+      "_uid": "video-1",
+      "component": "video",
+      "title": "ELDOA for lower back relief",
+      "summary": "A gentle spinal decompression exercise to ease stiffness after a day of sitting.",
+      "video_file": {
+        "id": null,
+        "filename": ""
+      },
+      "instagram_url": "",
+      "poster": {
+        "id": null,
+        "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2022/04/pain-relief.jpg",
+        "alt": "Louis guiding a client through an ELDOA stretch"
+      },
+      "captions": {
+        "id": null,
+        "filename": ""
+      }
+    }
+  },
+  {
+    "id": 9002,
+    "uuid": "video-strength-after-40",
+    "name": "Strength basics after 40",
+    "slug": "strength-after-40",
+    "full_slug": "videos/strength-after-40",
+    "first_published_at": "2026-11-02T09:00:00.000Z",
+    "published_at": "2026-11-02T09:00:00.000Z",
+    "content": {
+      "_uid": "video-2",
+      "component": "video",
+      "title": "Strength basics after 40",
+      "summary": "How we build safe, steady strength with simple moves you can repeat for life.",
+      "video_file": {
+        "id": null,
+        "filename": ""
+      },
+      "instagram_url": "",
+      "poster": {
+        "id": null,
+        "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2022/04/personal-training-coach.jpg",
+        "alt": "Louis coaching a client through a strength exercise"
+      },
+      "captions": {
+        "id": null,
+        "filename": ""
+      }
+    }
+  },
+  {
+    "id": 9003,
+    "uuid": "video-grounding",
+    "name": "Grounding and mobility outdoors",
+    "slug": "grounding",
+    "full_slug": "videos/grounding",
+    "first_published_at": "2026-11-01T09:00:00.000Z",
+    "published_at": "2026-11-01T09:00:00.000Z",
+    "content": {
+      "_uid": "video-3",
+      "component": "video",
+      "title": "Grounding and mobility outdoors",
+      "summary": "A short barefoot mobility routine to reset your body and calm your mind.",
+      "video_file": {
+        "id": null,
+        "filename": ""
+      },
+      "instagram_url": "",
+      "poster": {
+        "id": null,
+        "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2026/10/grounding-earthing.jpg",
+        "alt": "Louis crouching barefoot in a grassy field"
+      },
+      "captions": {
+        "id": null,
+        "filename": ""
+      }
+    }
+  }
+]

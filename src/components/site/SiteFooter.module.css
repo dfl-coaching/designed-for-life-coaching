@@ -1,9 +1,7 @@
 .footer {
-  background: var(--color-ink);
-  color: var(--color-chalk);
-  --color-link: var(--color-lichen-light);
-  /* Keeps the footer distinct when the last section on a page is also dark. */
-  border-top: 4px solid var(--color-lichen);
+  /* Colours come from the global .on-dark class. The amber rule keeps the footer
+     distinct when the last section on a page is also dark. */
+  border-top: 4px solid var(--color-accent);
 }
 
 .inner {
@@ -24,22 +22,27 @@
   font-family: var(--font-display);
   font-size: var(--step-2);
   font-weight: 700;
-  font-variation-settings: 'wdth' 85;
 }
 
 .text {
   margin-top: var(--space-xs);
   max-width: 48ch;
-  color: var(--color-mist-strong);
+  color: var(--color-muted);
 }
 
 .links {
   display: grid;
-  gap: var(--space-xs);
+  gap: var(--space-2xs);
   align-content: start;
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.links a {
+  display: inline-block;
+  min-height: 1.5rem; /* 24px target, WCAG 2.5.8 */
+  padding-block: var(--space-2xs);
 }
 
 .legal {
@@ -47,5 +50,5 @@
   padding-top: var(--space-m);
   border-top: 1px solid rgb(255 255 255 / 0.15);
   font-size: var(--step--1);
-  color: var(--color-mist-strong);
+  color: var(--color-muted);
 }

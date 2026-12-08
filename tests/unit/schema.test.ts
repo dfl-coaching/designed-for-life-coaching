@@ -2,7 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { getBlockComponent } from '@/components/BlockRenderer';
 import { SECTION_BLOCK_NAMES, blocks } from '@/lib/storyblok/schema';
 import { planSync, toRemoteComponent, type RemoteComponent } from '@/lib/storyblok/schema-sync';
-import fixtures from '../../fixtures/stories.json';
+import fixturePages from '../../fixtures/pages.json';
+import fixturePosts from '../../fixtures/posts.json';
+import fixtureVideos from '../../fixtures/videos.json';
+
+const fixtures = [...fixturePages, ...fixturePosts, ...fixtureVideos];
 
 const blockNames = Object.keys(blocks);
 
@@ -73,5 +77,42 @@ describe('schema sync', () => {
     const page = toRemoteComponent('page', blocks.page);
     expect(page.is_root).toBe(true);
     expect(page.schema.body).toMatchObject({ type: 'bloks', restrict_components: true, component_whitelist: [...SECTION_BLOCK_NAMES] });
+  });
+});
+
+/**
+ * Storyblok refuses content that breaks a field's limits (the import stops with a 422), while
+ * the local build doesn't check them. This keeps the fixtures importable.
+ */
+describe('fixture content fits the block library', () => {
+  type FieldRule = { type: string; maxLength?: number; required?: boolean; options?: readonly { value: string }[] };
+
+  const problems: string[] = [];
+  const isEmpty = (value: unknown): boolean => {
+    if (value === undefined || value === null || value === '') return true;
+    if (typeof value !== 'object') return false;
+    const record = value as Record<string, unknown>;
+    if ('filename' in record) return !record.filename;
+    if ('linktype' in record) return !record.url && !record.cached_url && !record.email;
+    return false;
+  };
+  const walk = (node: unknown, story: string): void => {
+    if (Array.isArray(node)) return node.forEach((child) => walk(child, story));
+    if (!node || typeof node !== 'object') return;
+    const record = node as Record<string, unknown>;
+    const block = typeof record._uid === 'string' ? (blocks as Record<string, { fields: Record<string, FieldRule> }>)[String(record.component)] : undefined;
+    for (const [name, rule] of Object.entries(block?.fields ?? {})) {
+      const value = record[name];
+      const where = `${story}: ${String(record.component)}.${name}`;
+      if (rule.maxLength && typeof value === 'string' && value.length > rule.maxLength) problems.push(`${where} is ${value.length} characters, limit ${rule.maxLength}`);
+      if (rule.required && isEmpty(value)) problems.push(`${where} is required`);
+      if (rule.options && typeof value === 'string' && value && !rule.options.some((option) => option.value === value)) problems.push(`${where} has unknown option "${value}"`);
+    }
+    Object.values(record).forEach((child) => walk(child, story));
+  };
+  for (const story of fixtures as { full_slug: string; content: unknown }[]) walk(story.content, story.full_slug);
+
+  it('respects every length limit, required field and option list', () => {
+    expect(problems).toEqual([]);
   });
 });

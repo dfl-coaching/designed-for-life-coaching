@@ -3,15 +3,18 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "next dev",
-    "dev:fixtures": "CONTENT_SOURCE=fixtures next dev",
+    "dev:fixtures": "cross-env CONTENT_SOURCE=fixtures next dev",
     "build": "next build",
-    "build:fixtures": "CONTENT_SOURCE=fixtures next build",
+    "build:fixtures": "cross-env CONTENT_SOURCE=fixtures next build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "schema:push": "tsx --env-file-if-exists=.env.local scripts/push-schema.ts",
     "schema:diff": "tsx --env-file-if-exists=.env.local scripts/push-schema.ts --dry-run",
-    "test:e2e": "npm run build:fixtures && playwright test"
+    "storyblok:check": "tsx --env-file-if-exists=.env.local scripts/setup-storyblok.ts --dry-run",
+    "storyblok:setup": "tsx --env-file-if-exists=.env.local scripts/setup-storyblok.ts",
+    "test:e2e": "npm run build:fixtures && playwright test",
+    "import:wordpress": "tsx scripts/import-wordpress.ts"
   },
   "dependencies": {
     "@storyblok/js": "^6.3.3",
@@ -21,10 +24,17 @@
     "react-dom": "^19.3.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
     "@playwright/test": "^1.63.0",
+    "@testing-library/react": "^16.3.0",
     "@types/node": "^26.6.4",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "cross-env": "^7.0.3",
+    "fast-xml-parser": "^5.11.2",
+    "image-size": "^2.3.0",
+    "jsdom": "^26.1.0",
+    "node-html-parser": "^7.1.0",
     "serve": "^14.2.6",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",

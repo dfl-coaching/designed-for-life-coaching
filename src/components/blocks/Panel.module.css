@@ -19,19 +19,24 @@
   font-weight: 700;
 }
 
+.hint {
+  color: var(--color-muted);
+}
+
 .input {
   width: 100%;
   min-height: 3rem;
   padding: var(--space-xs) var(--space-s);
   font: inherit;
-  color: var(--color-ink);
+  /* Inputs stay white on every tone, so their text colour is fixed rather than inherited. */
+  color: var(--color-navy-900);
   background: #fff;
-  border: 2px solid var(--color-mist-strong);
+  border: 2px solid var(--color-border-strong);
   border-radius: var(--radius-small);
 }
 
 .input:focus-visible {
-  border-color: var(--color-river);
+  border-color: var(--color-primary);
   outline: 3px solid var(--color-focus);
   outline-offset: 1px;
 }

@@ -1,3 +1,5 @@
+import { REGIONS, isRegion } from './storyblok/mapi';
+
 /**
  * Build-time configuration, read once and validated.
  * Fail fast with a clear message rather than shipping a half-configured site.
@@ -35,9 +37,19 @@ export function readConfig(env: Env = process.env): AppConfig {
     source: useFixtures ? 'fixtures' : 'storyblok',
     version,
     accessToken,
-    apiBase: env.STORYBLOK_API_BASE ?? 'https://api.storyblok.com/v2/cdn',
+    apiBase: env.STORYBLOK_API_BASE ?? cdnBase(env.STORYBLOK_REGION),
     siteUrl: (env.NEXT_PUBLIC_SITE_URL ?? 'https://www.designedforlifecoaching.com').replace(/\/$/, ''),
     contactFormKey: env.NEXT_PUBLIC_WEB3FORMS_KEY || undefined,
     previewToken,
   };
 }
+
+/** Content API address for the space's server location. EU unless STORYBLOK_REGION says otherwise. */
+function cdnBase(region: string | undefined): string {
+  const name = (region ?? 'eu').toLowerCase();
+  if (!isRegion(name)) throw new Error(`STORYBLOK_REGION must be one of eu, us, ca, ap (got "${region}").`);
+  return REGIONS[name].cdn;
+}
+
+/** Logo card (1200 x 630) used when a page is shared, unless a post has its own cover photo. */
+export const SHARE_IMAGE = '/share-image.png';

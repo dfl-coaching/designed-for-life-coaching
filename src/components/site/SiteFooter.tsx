@@ -3,11 +3,11 @@ import { toNavItems } from './SiteHeader';
 import styles from './SiteFooter.module.css';
 
 export function SiteFooter({ config }: { config: SiteConfigStory['content'] | null }) {
-  const siteName = config?.site_name ?? 'Designed for Life';
+  const siteName = config?.site_name ?? 'Designed For Life';
   const links = toNavItems(config?.footer_links);
 
   return (
-    <footer className={styles.footer}>
+    <footer className={`${styles.footer} on-dark`}>
       <div className={styles.inner}>
         <div className={styles.about}>
           <p className={styles.name}>{siteName}</p>
@@ -17,7 +17,10 @@ export function SiteFooter({ config }: { config: SiteConfigStory['content'] | nu
           <ul className={styles.links} role="list">
             {links.map((link) => (
               <li key={link.href}>
-                <a href={link.href}>{link.label}</a>
+                <a href={link.href} {...(link.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                  {link.label}
+                  {link.newTab && <span className="visually-hidden"> (opens in a new tab)</span>}
+                </a>
               </li>
             ))}
           </ul>

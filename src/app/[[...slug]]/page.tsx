@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { LivePreview } from '@/components/preview/LivePreview';
 import { StoryView } from '@/components/StoryView';
-import { getRenderContext, getStory, isPreviewBuild, listRoutableStories } from '@/lib/storyblok';
+import { SHARE_IMAGE } from '@/lib/config';
+import { articleGraph, toJsonLd } from '@/lib/structured-data';
+import { getRenderContext, getStory, isPreviewBuild, listRoutableStories, siteUrl } from '@/lib/storyblok';
 import { isRoutable, segmentsToSlug, slugToSegments, storyPath } from '@/lib/storyblok/routes';
 
 type PageProps = { params: Promise<{ slug?: string[] }> };
@@ -34,7 +36,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: isHome ? { absolute: title } : title,
     description,
     alternates: { canonical: storyPath(story.full_slug) },
-    openGraph: { title, description, type: content.component === 'post' ? 'article' : 'website' },
+    openGraph: {
+      title,
+      description,
+      type: content.component === 'post' ? 'article' : 'website',
+      // Shown when a link is shared (WhatsApp, Facebook, LinkedIn): a post's cover photo, otherwise the logo card.
+      images: [content.component === 'post' && content.cover_image?.filename ? content.cover_image.filename : SHARE_IMAGE],
+    },
   };
 }
 
@@ -43,5 +51,25 @@ export default async function Page({ params }: PageProps) {
   if (!story) notFound();
 
   const ctx = await getRenderContext();
-  return isPreviewBuild ? <LivePreview story={story} ctx={ctx} /> : <StoryView story={story} ctx={ctx} />;
+  if (isPreviewBuild) return <LivePreview story={story} ctx={ctx} />;
+
+  const { content } = story;
+  const article =
+    content.component === 'post'
+      ? articleGraph(siteUrl, {
+          url: `${siteUrl}${storyPath(story.full_slug)}`,
+          headline: content.title,
+          description: content.seo_description || content.excerpt || undefined,
+          image: content.cover_image?.filename || undefined,
+          datePublished: content.published_on,
+          dateModified: story.published_at ?? undefined,
+        })
+      : null;
+
+  return (
+    <>
+      {article && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(article) }} />}
+      <StoryView story={story} ctx={ctx} />
+    </>
+  );
 }

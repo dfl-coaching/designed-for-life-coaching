@@ -1,8 +1,10 @@
 .header {
   position: relative;
   z-index: 10;
-  background: var(--color-chalk);
-  border-bottom: 1px solid var(--color-mist);
+  /* Excluded from the page transition so the header stays put between pages. */
+  view-transition-name: site-header;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-tint);
 }
 
 .bar {
@@ -17,18 +19,74 @@
 }
 
 .brand {
-  font-family: var(--font-display);
-  font-size: var(--step-1);
-  font-weight: 700;
-  font-variation-settings: 'wdth' 85;
-  color: var(--color-ink);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-width: 0;
+  padding-block: var(--space-2xs);
+  color: var(--color-text);
   text-decoration: none;
 }
 
-.logo {
-  display: block;
-  height: 2.75rem;
+.brandText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0; /* lets the tagline wrap on narrow phones instead of overflowing */
+}
+
+/* The mark: navy figure, amber head; the figure turns white in the dark theme. */
+.mark {
+  flex: none;
+  height: 3rem;
   width: auto;
+  aspect-ratio: 266 / 338;
+}
+
+.markBody {
+  fill: var(--color-navy-700);
+}
+
+:global(:root[data-theme='dark']) .markBody {
+  fill: #ffffff;
+}
+
+.name {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.tagline {
+  font-size: var(--step--1);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-muted);
+}
+
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+.themeToggle {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--color-text);
+  background: transparent;
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.themeToggle:hover {
+  border-color: var(--color-text);
 }
 
 .list {
@@ -43,7 +101,7 @@
 .link {
   display: inline-block;
   padding-block: var(--space-xs);
-  color: var(--color-ink);
+  color: var(--color-text);
   font-weight: 700;
   text-decoration: none;
   border-bottom: 2px solid transparent;
@@ -51,7 +109,21 @@
 
 .link:hover,
 .link[aria-current='page'] {
-  border-bottom-color: var(--color-lichen);
+  border-bottom-color: var(--color-primary);
+}
+
+/* The one emphasised menu link, e.g. "Book a free call". */
+.cta {
+  padding-inline: var(--space-s);
+  color: var(--button-text);
+  background: var(--button-bg);
+  border: 0;
+  border-radius: 999px;
+}
+
+.cta:hover,
+.cta[aria-current='page'] {
+  background: var(--button-bg-hover);
 }
 
 .toggle {
@@ -60,15 +132,16 @@
   padding: 0 var(--space-s);
   font: inherit;
   font-weight: 700;
-  color: var(--color-ink);
+  color: var(--color-text);
   background: transparent;
-  border: 2px solid var(--color-ink);
+  border: 2px solid var(--color-text);
   border-radius: var(--radius-small);
   cursor: pointer;
 }
 
-/* Small screens: collapse only once JavaScript is running (see MenuToggle). */
-@media (max-width: 759px) {
+/* Smaller screens: collapse only once JavaScript is running (see MenuToggle). The full menu
+   needs about 1180px next to the logo and tagline, so tablets get the Menu button too. */
+@media (max-width: 1179px) {
   .nav[data-enhanced] .toggle {
     display: block;
   }
@@ -83,7 +156,30 @@
     display: flex;
     flex-direction: column;
     padding: var(--space-s) var(--gutter) var(--space-m);
-    background: var(--color-chalk);
-    border-bottom: 1px solid var(--color-mist);
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-tint);
+  }
+}
+
+/* Phones: a smaller mark and name, so the brand sits in two short lines beside the Menu button. */
+@media (max-width: 479px) {
+  .bar {
+    gap: var(--space-s);
+  }
+
+  .brand {
+    gap: var(--space-2xs);
+  }
+
+  .mark {
+    height: 2.5rem;
+  }
+
+  .name {
+    font-size: 1.05rem;
+  }
+
+  .tagline {
+    font-size: 0.72rem;
   }
 }

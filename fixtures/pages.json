@@ -1,0 +1,2247 @@
+[
+  {
+    "id": 1,
+    "uuid": "page-1",
+    "name": "Site settings",
+    "slug": "site-settings",
+    "full_slug": "site-settings",
+    "first_published_at": "2026-10-16T09:00:00.000Z",
+    "published_at": "2026-10-16T09:00:00.000Z",
+    "content": {
+      "_uid": "page-10",
+      "component": "site_config",
+      "site_name": "Designed For Life",
+      "tagline": "Health and Exercise Coaching for 40+",
+      "navigation": [
+        {
+          "_uid": "page-500",
+          "component": "nav_link",
+          "label": "About",
+          "link": {
+            "linktype": "story",
+            "cached_url": "about",
+            "url": ""
+          },
+          "style": "link"
+        },
+        {
+          "_uid": "page-501",
+          "component": "nav_link",
+          "label": "Coaching",
+          "link": {
+            "linktype": "story",
+            "cached_url": "coaching",
+            "url": ""
+          },
+          "style": "link"
+        },
+        {
+          "_uid": "page-502",
+          "component": "nav_link",
+          "label": "Client stories",
+          "link": {
+            "linktype": "story",
+            "cached_url": "client-stories",
+            "url": ""
+          },
+          "style": "link"
+        },
+        {
+          "_uid": "nav-videos",
+          "component": "nav_link",
+          "label": "Videos",
+          "link": {
+            "linktype": "story",
+            "cached_url": "training-videos",
+            "url": ""
+          },
+          "style": "link"
+        },
+        {
+          "_uid": "page-503",
+          "component": "nav_link",
+          "label": "Blog",
+          "link": {
+            "linktype": "story",
+            "cached_url": "blog/",
+            "url": ""
+          },
+          "style": "link"
+        },
+        {
+          "_uid": "page-504",
+          "component": "nav_link",
+          "label": "Connect on WhatsApp",
+          "link": {
+            "linktype": "url",
+            "url": "https://wa.me/",
+            "cached_url": "https://wa.me/",
+            "target": "_blank"
+          },
+          "style": "button"
+        }
+      ],
+      "footer_text": "Personal training and health coaching for adults over 40, in Milton Keynes and online. We train at KISS Gyms Milton Keynes, Unit 1, 1 Roebuck Way, Knowlhill, MK5 8HL.",
+      "footer_links": [
+        {
+          "_uid": "footer-local",
+          "component": "nav_link",
+          "label": "Personal trainer in Milton Keynes",
+          "link": {
+            "linktype": "story",
+            "cached_url": "personal-trainer-milton-keynes",
+            "url": ""
+          },
+          "style": "link"
+        },
+        {
+          "_uid": "page-7",
+          "component": "nav_link",
+          "label": "Instagram",
+          "link": {
+            "linktype": "url",
+            "url": "https://www.instagram.com/dflcoaching/",
+            "cached_url": "https://www.instagram.com/dflcoaching/",
+            "target": "_blank"
+          },
+          "style": "link"
+        },
+        {
+          "_uid": "page-8",
+          "component": "nav_link",
+          "label": "Privacy policy",
+          "link": {
+            "linktype": "story",
+            "cached_url": "privacy-policy",
+            "url": ""
+          },
+          "style": "link"
+        },
+        {
+          "_uid": "page-9",
+          "component": "nav_link",
+          "label": "Contact us",
+          "link": {
+            "linktype": "story",
+            "cached_url": "contact",
+            "url": ""
+          },
+          "style": "link"
+        }
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "uuid": "page-2",
+    "name": "Home",
+    "slug": "home",
+    "full_slug": "home",
+    "first_published_at": "2026-10-16T09:00:00.000Z",
+    "published_at": "2026-10-16T09:00:00.000Z",
+    "content": {
+      "_uid": "page-27",
+      "component": "page",
+      "seo_title": "Personal Trainer Milton Keynes, Over-40s | Designed For Life",
+      "seo_description": "Personal trainer in Milton Keynes for adults over 40. Strength training and ELDOA at KISS Gyms Milton Keynes, Knowlhill, and online. Message us on WhatsApp.",
+      "body": [
+        {
+          "_uid": "page-11",
+          "component": "hero",
+          "headline": "Move without fear. Move without chronic pain.",
+          "intro": "Personal training in Milton Keynes for adults over 40: strength and ELDOA spinal decompression at KISS Gyms, Knowlhill, and online. Stay strong, pain-free and full of energy.",
+          "image": {
+            "id": null,
+            "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2026/10/designed-for-life-exercise-health-coaching.jpg",
+            "alt": "Coaches Louis and Delphine kneeling in the gym in Designed For Life T-shirts"
+          },
+          "primary_label": "Connect on WhatsApp",
+          "primary_link": {
+            "linktype": "url",
+            "url": "https://wa.me/",
+            "cached_url": "https://wa.me/",
+            "target": "_blank"
+          },
+          "secondary_label": "How coaching works",
+          "secondary_link": {
+            "linktype": "story",
+            "cached_url": "coaching",
+            "url": ""
+          },
+          "badge": "40+"
+        },
+        {
+          "_uid": "page-12",
+          "component": "text_image",
+          "heading": "Ageing doesn't have to mean slowing down or settling for aches.",
+          "body": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Stiff joints, back pain and lost strength aren't inevitable. Usually it's a lack of the right movement, and that can change at any age."
+                  }
+                ]
+              }
+            ]
+          },
+          "image": {
+            "id": null,
+            "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2026/10/grounding-earthing.jpg",
+            "alt": "Louis crouching barefoot in a grassy field under a blue sky"
+          },
+          "image_position": "left",
+          "tone": "light"
+        },
+        {
+          "_uid": "page-1306",
+          "component": "values",
+          "heading": "Three pillars, built for life after 40",
+          "intro": "Tap a card to see how.",
+          "anchor": "pillars",
+          "tone": "tinted",
+          "items": [
+            {
+              "_uid": "page-1303",
+              "component": "value",
+              "title": "Age-defying strength",
+              "icon": "kettlebell",
+              "image": {
+                "id": null,
+                "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2022/04/personal-training-coach.jpg",
+                "alt": "Louis coaching a client through a strength exercise"
+              },
+              "description": "Safe, progressive strength work to protect your bones, muscles, balance and independence."
+            },
+            {
+              "_uid": "page-1304",
+              "component": "value",
+              "title": "ELDOA decompression",
+              "icon": "spine",
+              "image": {
+                "id": null,
+                "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2022/04/pain-relief.jpg",
+                "alt": "Pain relief exercises (ELDOA)"
+              },
+              "description": "Precise postures that create space in your spine and ease years of stiffness and pressure."
+            },
+            {
+              "_uid": "page-1305",
+              "component": "value",
+              "title": "Holistic health",
+              "icon": "leaf",
+              "image": {
+                "id": null,
+                "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2026/10/grounding-earthing.jpg",
+                "alt": "Louis crouching barefoot in a grassy field"
+              },
+              "description": "Sleep, stress and anti-inflammatory nutrition, so your joints stay healthy from the inside out."
+            }
+          ]
+        },
+        {
+          "_uid": "page-23",
+          "component": "testimonials",
+          "heading": "What clients say",
+          "items": [
+            {
+              "_uid": "page-19",
+              "component": "testimonial",
+              "quote": "I have been training with Louis for 6 years. I have never felt fitter. He keeps me motivated and I can honestly say I enjoy every training session.",
+              "name": "Alexa",
+              "photo": {
+                "id": null,
+                "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2022/04/alexa-eldoa.jpg",
+                "alt": ""
+              }
+            },
+            {
+              "_uid": "page-20",
+              "component": "testimonial",
+              "quote": "Louis is an absolutely brilliant PT. He invests time upfront to understand a client's needs before developing a bespoke programme to help them achieve their goals. Thanks to Louis, I have a better relationship with food and now understand the importance of movement for my wellbeing.",
+              "name": "Jinmi",
+              "photo": {
+                "id": null,
+                "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2022/02/Jinmi_v2-1.jpg",
+                "alt": ""
+              }
+            },
+            {
+              "_uid": "page-21",
+              "component": "testimonial",
+              "quote": "Louis is just amazing! His training style and lifestyle techniques have helped me change the way I look at weight loss. He has helped me look at myself in a totally different way and he has given me a new found level of confidence in what I can do and achieve.",
+              "name": "Mira",
+              "photo": {
+                "id": null,
+                "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2022/02/Mira.jpg",
+                "alt": ""
+              }
+            }
+          ],
+          "tone": "tinted",
+          "layout": "grid"
+        },
+        {
+          "_uid": "page-25",
+          "component": "latest_posts",
+          "heading": "Latest from the blog",
+          "count": "3",
+          "tone": "light"
+        },
+        {
+          "_uid": "page-1307",
+          "component": "cta_newsletter",
+          "heading": "Embrace your best self now",
+          "text": "Send us a quick message on WhatsApp and we'll work out the right starting point together.",
+          "button_label": "Connect on WhatsApp",
+          "button_link": {
+            "linktype": "url",
+            "url": "https://wa.me/",
+            "cached_url": "https://wa.me/",
+            "target": "_blank"
+          },
+          "newsletter_heading": "Healthy advice, once a week",
+          "newsletter_text": "Short, practical tips on movement, food and stress, straight to your inbox.",
+          "newsletter_button_label": "Sign me up",
+          "form_action": "https://assets.mailerlite.com/jsonp/000000/forms/000000000000000000/subscribe",
+          "tone": "dark"
+        }
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "uuid": "page-3",
+    "name": "Coaching",
+    "slug": "coaching",
+    "full_slug": "coaching",
+    "first_published_at": "2026-10-16T09:00:00.000Z",
+    "published_at": "2026-10-16T09:00:00.000Z",
+    "content": {
+      "_uid": "page-40",
+      "component": "page",
+      "seo_description": "One-to-one strength training, ELDOA and holistic health coaching for adults over 40 at KISS Gyms Milton Keynes or online, built around your goals.",
+      "body": [
+        {
+          "_uid": "page-28",
+          "component": "hero",
+          "headline": "A programme designed around you",
+          "intro": "A plan built around your body, goals and lifestyle, with support every step of the way.",
+          "image": {
+            "id": null,
+            "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2024/02/Screenshot-2024-02-04-134802.png",
+            "alt": "Coaches Louis and Delphine standing together in the gym"
+          },
+          "primary_label": "Connect on WhatsApp",
+          "primary_link": {
+            "linktype": "url",
+            "url": "https://wa.me/",
+            "cached_url": "https://wa.me/",
+            "target": "_blank"
+          }
+        },
+        {
+          "_uid": "page-908",
+          "component": "values",
+          "heading": "How we coach",
+          "intro": "Everything is tailored to you. Tap a card to see what's included.",
+          "anchor": "how-we-coach",
+          "tone": "tinted",
+          "items": [
+            {
+              "_uid": "page-902",
+              "component": "value",
+              "title": "Personalised programmes",
+              "icon": "kettlebell",
+              "description": "Strength training built around your body, goals and lifestyle, designed to grow resilience and power safely.",
+              "image": {
+                "id": null,
+                "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2022/04/personal-training-coach.jpg",
+                "alt": "Louis coaching a client through a strength exercise"
+              }
+            },
+            {
+              "_uid": "page-903",
+              "component": "value",
+              "title": "ELDOA for pain relief",
+              "icon": "spine",
+              "description": "Precise postural exercises that create space in your spine, easing the pressure and stiffness of years of sitting.",
+              "image": {
+                "id": null,
+                "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2022/04/pain-relief.jpg",
+                "alt": "Pain relief exercises (ELDOA)"
+              }
+            },
+            {
+              "_uid": "page-904",
+              "component": "value",
+              "title": "Holistic health coaching",
+              "icon": "leaf",
+              "description": "Sleep, stress, nutrition and movement looked at together, for a healthier, more fulfilling life.",
+              "image": {
+                "id": null,
+                "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2026/10/grounding-earthing.jpg",
+                "alt": "Louis crouching barefoot in a grassy field"
+              }
+            },
+            {
+              "_uid": "page-905",
+              "component": "value",
+              "title": "Nutritional guidance",
+              "icon": "apple",
+              "description": "Personalised nutrition for steady energy, built on real whole food rather than strict diets.",
+              "image": {
+                "id": null,
+                "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2022/03/DelphinePickingVeg.png",
+                "alt": "Delphine picking vegetables"
+              }
+            },
+            {
+              "_uid": "page-906",
+              "component": "value",
+              "title": "Mind-body connection",
+              "icon": "breath",
+              "description": "Practical tools for managing stress, with support for your mental wellbeing and personal growth.",
+              "image": {
+                "id": null,
+                "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2022/04/stress-management.jpg",
+                "alt": "Stress management"
+              }
+            },
+            {
+              "_uid": "page-907",
+              "component": "value",
+              "title": "Habits that last",
+              "icon": "sunrise",
+              "description": "Small, sustainable changes that keep improving your quality of life long after the programme ends.",
+              "image": {
+                "id": null,
+                "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2022/04/group-training.jpg",
+                "alt": "Group training"
+              }
+            }
+          ]
+        },
+        {
+          "_uid": "page-29",
+          "component": "text_image",
+          "heading": "We look at the bigger picture",
+          "body": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Every programme starts with your goals, nutrition, sleep and physical abilities, so it fits your life."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Consistency beats perfection. With regular check-ins and feedback, you'll see results fast and keep them for life."
+                  }
+                ]
+              }
+            ]
+          },
+          "image": {
+            "id": null,
+            "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2022/04/alexa-eldoa.jpg",
+            "alt": "Client holding an ELDOA posture"
+          },
+          "image_position": "right",
+          "tone": "light"
+        },
+        {
+          "_uid": "videos-coaching",
+          "component": "training_videos",
+          "heading": "Training videos",
+          "intro": "Short clips from our sessions: try a move at home and see how we coach.",
+          "count": "3",
+          "link_label": "See all training videos",
+          "link": {
+            "linktype": "story",
+            "cached_url": "training-videos",
+            "url": ""
+          },
+          "tone": "tinted"
+        },
+        {
+          "_uid": "page-39",
+          "component": "call_to_action",
+          "heading": "Not sure where to start?",
+          "text": "Message us on WhatsApp to talk through what you need. No pressure, no commitment.",
+          "button_label": "Connect on WhatsApp",
+          "button_link": {
+            "linktype": "url",
+            "url": "https://wa.me/",
+            "cached_url": "https://wa.me/",
+            "target": "_blank"
+          },
+          "tone": "dark"
+        }
+      ],
+      "seo_title": "Personal Training & ELDOA Coaching in Milton Keynes"
+    }
+  },
+  {
+    "id": 4,
+    "uuid": "page-4",
+    "name": "Client stories",
+    "slug": "client-stories",
+    "full_slug": "client-stories",
+    "first_published_at": "2026-10-16T09:00:00.000Z",
+    "published_at": "2026-10-16T09:00:00.000Z",
+    "content": {
+      "_uid": "page-49",
+      "component": "page",
+      "seo_title": "Client stories",
+      "seo_description": "Real stories from people who embraced a healthier, stronger life with Designed For Life coaching.",
+      "body": [
+        {
+          "_uid": "page-41",
+          "component": "hero",
+          "headline": "Transformative journeys",
+          "intro": "Real stories from people who embraced a healthier, stronger and more fulfilling life through personal coaching.",
+          "image": {
+            "id": null,
+            "filename": ""
+          },
+          "primary_label": "Connect on WhatsApp",
+          "primary_link": {
+            "linktype": "url",
+            "url": "https://wa.me/",
+            "cached_url": "https://wa.me/",
+            "target": "_blank"
+          }
+        },
+        {
+          "_uid": "page-46",
+          "component": "testimonials",
+          "heading": "In their own words",
+          "items": [
+            {
+              "_uid": "page-42",
+              "component": "testimonial",
+              "quote": "I have been training with Louis for 6 years. I have never felt fitter. He keeps me motivated and I can honestly say I enjoy every training session.",
+              "name": "Alexa",
+              "photo": {
+                "id": null,
+                "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2022/04/alexa-eldoa.jpg",
+                "alt": ""
+              }
+            },
+            {
+              "_uid": "page-43",
+              "component": "testimonial",
+              "quote": "Louis is an absolutely brilliant PT. He invests time upfront to understand a client's needs before developing a bespoke programme to help them achieve their goals. Thanks to Louis, I have a better relationship with food and now understand the importance of movement for my wellbeing.",
+              "name": "Jinmi",
+              "photo": {
+                "id": null,
+                "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2022/02/Jinmi_v2-1.jpg",
+                "alt": ""
+              }
+            },
+            {
+              "_uid": "page-44",
+              "component": "testimonial",
+              "quote": "Louis is just amazing! His training style and lifestyle techniques have helped me change the way I look at weight loss. He has helped me look at myself in a totally different way and he has given me a new found level of confidence in what I can do and achieve.",
+              "name": "Mira",
+              "photo": {
+                "id": null,
+                "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2022/02/Mira.jpg",
+                "alt": ""
+              }
+            },
+            {
+              "_uid": "page-45",
+              "component": "testimonial",
+              "quote": "If you want a personal trainer who focuses on your individual health then Louis is your guy. I've trained with him since 2018 and he has coached me both mentally and physically. It's not just about lifting heavy weights or more reps, he uses techniques that develop tone through movement and posture. Give him a go, he is the boss man!",
+              "name": "Peter",
+              "photo": {
+                "id": null,
+                "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2022/02/Louis_Peter_Eldoa.jpg",
+                "alt": ""
+              }
+            },
+            {
+              "_uid": "placeholder-1",
+              "component": "testimonial",
+              "quote": "PLACEHOLDER: replace with Nick's transformation journey, in their own words, before going live.",
+              "name": "Nick",
+              "detail": "Transformation journey"
+            },
+            {
+              "_uid": "placeholder-2",
+              "component": "testimonial",
+              "quote": "PLACEHOLDER: replace with Naminder's strength after injury, in their own words, before going live.",
+              "name": "Naminder",
+              "detail": "Strength after injury"
+            },
+            {
+              "_uid": "placeholder-3",
+              "component": "testimonial",
+              "quote": "PLACEHOLDER: replace with Suman's fitness journey, in their own words, before going live.",
+              "name": "Suman",
+              "detail": "Fitness journey"
+            },
+            {
+              "_uid": "placeholder-4",
+              "component": "testimonial",
+              "quote": "PLACEHOLDER: replace with a couple who train together, in their own words, before going live.",
+              "name": "Couples who train together",
+              "detail": "Training as a pair"
+            }
+          ],
+          "tone": "tinted",
+          "layout": "carousel"
+        },
+        {
+          "_uid": "page-47",
+          "component": "text_image",
+          "heading": "Delphine's story: it's never too late",
+          "body": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Delphine hated sports at school. It was only as she approached her forties that she got serious about her health and fitness, terrified of losing her shape and strength as she aged."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "After CrossFit and three Bikini Masters contests on restrictive diets, she met Louis, who introduced her to a more holistic, natural way of training. Today she coaches others to build strength and long-lasting habits."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Strength training is what kept Delphine strong into her forties. "
+                  },
+                  {
+                    "type": "text",
+                    "text": "Read why lifting weights is the best anti-ageing exercise",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "/blog/anti-ageing-exercises/",
+                          "linktype": "url",
+                          "target": "_self"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "."
+                  }
+                ]
+              }
+            ]
+          },
+          "image": {
+            "id": null,
+            "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2022/03/DelphinePickingVeg.png",
+            "alt": "Delphine picking vegetables"
+          },
+          "image_position": "left",
+          "tone": "light"
+        },
+        {
+          "_uid": "page-48",
+          "component": "call_to_action",
+          "heading": "Start your own transformation",
+          "text": "Your story starts with a quick message. Tell us where you are now and where you'd like to be.",
+          "button_label": "Connect on WhatsApp",
+          "button_link": {
+            "linktype": "url",
+            "url": "https://wa.me/",
+            "cached_url": "https://wa.me/",
+            "target": "_blank"
+          },
+          "tone": "dark"
+        }
+      ]
+    }
+  },
+  {
+    "id": 11,
+    "uuid": "page-training-videos",
+    "name": "Training videos",
+    "slug": "training-videos",
+    "full_slug": "training-videos",
+    "first_published_at": "2026-11-03T09:00:00.000Z",
+    "published_at": "2026-11-03T09:00:00.000Z",
+    "content": {
+      "_uid": "training-videos-page",
+      "component": "page",
+      "seo_title": "Training videos",
+      "seo_description": "Short training videos for adults over 40: strength, ELDOA spinal decompression and mobility you can try at home.",
+      "body": [
+        {
+          "_uid": "tv-hero",
+          "component": "hero",
+          "headline": "Training videos",
+          "badge": "40+",
+          "intro": "Short clips to help you move better, get stronger and ease aches. Try them at home, then message us to go further.",
+          "image": {
+            "id": null,
+            "filename": ""
+          },
+          "primary_label": "Connect on WhatsApp",
+          "primary_link": {
+            "linktype": "url",
+            "url": "https://wa.me/",
+            "cached_url": "https://wa.me/",
+            "target": "_blank"
+          }
+        },
+        {
+          "_uid": "tv-list",
+          "component": "training_videos",
+          "heading": "",
+          "intro": "",
+          "count": "all",
+          "link_label": "",
+          "link": {
+            "linktype": "url",
+            "url": "",
+            "cached_url": ""
+          },
+          "tone": "light"
+        },
+        {
+          "_uid": "tv-cta",
+          "component": "call_to_action",
+          "heading": "Want a plan made for you?",
+          "text": "These clips are a taste. A programme built around your body and goals goes much further.",
+          "button_label": "Connect on WhatsApp",
+          "button_link": {
+            "linktype": "url",
+            "url": "https://wa.me/",
+            "cached_url": "https://wa.me/",
+            "target": "_blank"
+          },
+          "tone": "dark"
+        }
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "uuid": "page-5",
+    "name": "About",
+    "slug": "about",
+    "full_slug": "about",
+    "first_published_at": "2026-10-16T09:00:00.000Z",
+    "published_at": "2026-10-16T09:00:00.000Z",
+    "content": {
+      "_uid": "page-55",
+      "component": "page",
+      "seo_title": "Meet Your Milton Keynes Coaches, Louis & Delphine",
+      "seo_description": "Meet coaches Louis Dutch and Delphine Wolfe, and the six values behind Designed For Life.",
+      "body": [
+        {
+          "_uid": "page-505",
+          "component": "hero",
+          "headline": "Meet your coaches",
+          "intro": "Health and exercise coaching for adults over 40: strength training, ELDOA spinal decompression and holistic health coaching, in Milton Keynes and online.",
+          "image": {
+            "id": null,
+            "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2026/10/designed-for-life-exercise-health-coaching.jpg",
+            "alt": "Coaches Louis and Delphine kneeling together in the gym in Designed For Life T-shirts"
+          },
+          "primary_label": "Connect on WhatsApp",
+          "primary_link": {
+            "linktype": "url",
+            "url": "https://wa.me/",
+            "cached_url": "https://wa.me/",
+            "target": "_blank"
+          },
+          "badge": "40+"
+        },
+        {
+          "_uid": "page-508",
+          "component": "coaches",
+          "heading": "",
+          "tone": "light",
+          "items": [
+            {
+              "_uid": "page-506",
+              "component": "coach",
+              "name": "Louis Dutch",
+              "role": "Certified Holistic Lifestyle Coach",
+              "photo": {
+                "id": null,
+                "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2026/10/grounding-earthing.jpg",
+                "alt": "Louis crouching barefoot in a grassy field under a blue sky"
+              },
+              "bio": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Lifting weights has been my passion since my teens. Over ten years ago I made it my career, helping people restore balance in body and mind."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "I trained with the CHEK Institute after my PT qualifications, and I coach a 'train, don't drain' approach: building energy, not just burning it."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "My belief is simple: move well, and you'll think and feel well too."
+                      }
+                    ]
+                  }
+                ]
+              },
+              "social": [
+                {
+                  "_uid": "page-1300",
+                  "component": "nav_link",
+                  "label": "@dflcoaching",
+                  "link": {
+                    "linktype": "url",
+                    "url": "https://www.instagram.com/dflcoaching/",
+                    "cached_url": "https://www.instagram.com/dflcoaching/",
+                    "target": "_blank"
+                  },
+                  "style": "link"
+                }
+              ]
+            },
+            {
+              "_uid": "page-507",
+              "component": "coach",
+              "name": "Delphine Wolfe",
+              "role": "It's never too late to start",
+              "photo": {
+                "id": null,
+                "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2022/03/DelphinePickingVeg.png",
+                "alt": "Delphine picking vegetables"
+              },
+              "bio": {
+                "type": "doc",
+                "content": [
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "I hated sport at school. Approaching forty, the fear of losing my strength finally got me training, from CrossFit to three Bikini Masters contests."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "Then Louis showed me a more natural, holistic way to train, and everything clicked."
+                      }
+                    ]
+                  },
+                  {
+                    "type": "paragraph",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "With 14 years in renewable energy and a Masters in Environmental Sciences, I believe healthy people make a healthy planet."
+                      }
+                    ]
+                  }
+                ]
+              },
+              "social": [
+                {
+                  "_uid": "page-1301",
+                  "component": "nav_link",
+                  "label": "@ecofitmum",
+                  "link": {
+                    "linktype": "url",
+                    "url": "https://www.instagram.com/ecofitmum/",
+                    "cached_url": "https://www.instagram.com/ecofitmum/",
+                    "target": "_blank"
+                  },
+                  "style": "link"
+                },
+                {
+                  "_uid": "page-1302",
+                  "component": "nav_link",
+                  "label": "@ecotallgirl",
+                  "link": {
+                    "linktype": "url",
+                    "url": "https://www.instagram.com/ecotallgirl/",
+                    "cached_url": "https://www.instagram.com/ecotallgirl/",
+                    "target": "_blank"
+                  },
+                  "style": "link"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_uid": "page-515",
+          "component": "values",
+          "heading": "Our values",
+          "intro": "Six principles shape how we live and how we coach. Tap a card to find out more.",
+          "tone": "tinted",
+          "items": [
+            {
+              "_uid": "page-509",
+              "component": "value",
+              "title": "A natural, holistic approach",
+              "icon": "leaf",
+              "description": "Health comes from simple things: water, deep breaths, good sleep, real food, sunlight, nature and movement."
+            },
+            {
+              "_uid": "page-510",
+              "component": "value",
+              "title": "Real whole food first",
+              "icon": "apple",
+              "description": "No fad diets, no packets. Local, seasonal and organic where possible. Our health is only as good as the soil it grows in."
+            },
+            {
+              "_uid": "page-511",
+              "component": "value",
+              "title": "Movement builds strength",
+              "icon": "kettlebell",
+              "description": "Moving lifts body and mind instantly. Resistance training builds strong bones and muscles for life."
+            },
+            {
+              "_uid": "page-512",
+              "component": "value",
+              "title": "Work in, not just out",
+              "icon": "breath",
+              "description": "Slow movement and breathing build energy from within, calm the mind and bring you back to the present."
+            },
+            {
+              "_uid": "page-513",
+              "component": "value",
+              "title": "Healthy people, healthy planet",
+              "icon": "globe",
+              "description": "Caring for the planet starts with caring for ourselves. Healthier, stronger people inspire others to follow."
+            },
+            {
+              "_uid": "page-514",
+              "component": "value",
+              "title": "Believe in your potential",
+              "icon": "sunrise",
+              "description": "Everyone can grow stronger and fulfil their potential. We help you believe it, and get there naturally."
+            }
+          ],
+          "anchor": "values"
+        },
+        {
+          "_uid": "page-900",
+          "component": "cta_newsletter",
+          "heading": "Ready when you are",
+          "text": "Send us a quick message on WhatsApp. We'll reply personally.",
+          "button_label": "Connect on WhatsApp",
+          "button_link": {
+            "linktype": "url",
+            "url": "https://wa.me/",
+            "cached_url": "https://wa.me/",
+            "target": "_blank"
+          },
+          "newsletter_heading": "Healthy advice, once a week",
+          "newsletter_text": "Short, practical tips on movement, food and stress, straight to your inbox.",
+          "newsletter_button_label": "Sign me up",
+          "form_action": "https://assets.mailerlite.com/jsonp/000000/forms/000000000000000000/subscribe",
+          "tone": "dark"
+        }
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "uuid": "page-7",
+    "name": "Get in touch",
+    "slug": "contact",
+    "full_slug": "contact",
+    "first_published_at": "2026-10-16T09:00:00.000Z",
+    "published_at": "2026-10-16T09:00:00.000Z",
+    "content": {
+      "_uid": "page-68",
+      "component": "page",
+      "seo_title": "Get in touch",
+      "seo_description": "Message Designed For Life on WhatsApp or send a note. We train at KISS Gyms Milton Keynes, Unit 1, 1 Roebuck Way, Knowlhill, MK5 8HL.",
+      "body": [
+        {
+          "_uid": "page-517",
+          "component": "call_to_action",
+          "heading": "Let's start your transformation",
+          "text": "The quickest way to reach us is WhatsApp. Say hello and we'll reply personally.",
+          "button_label": "Connect on WhatsApp",
+          "button_link": {
+            "linktype": "url",
+            "url": "https://wa.me/",
+            "cached_url": "https://wa.me/",
+            "target": "_blank"
+          },
+          "tone": "dark"
+        },
+        {
+          "_uid": "page-66",
+          "component": "contact_form",
+          "heading": "Prefer email? Send us a message",
+          "text": "Tell us a little about where you are now and what you'd like to change.",
+          "button_label": "Send message",
+          "tone": "light"
+        },
+        {
+          "_uid": "page-67",
+          "component": "text_image",
+          "heading": "Other ways to reach us",
+          "body": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Phone: ",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "07795 348663",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "tel:+447795348663",
+                          "linktype": "url",
+                          "target": "_self"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Email: ",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "email@louisdutch.com",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "mailto:email@louisdutch.com",
+                          "linktype": "url",
+                          "target": "_self"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Where we train: ",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "KISS Gyms Milton Keynes, Unit 1, 1 Roebuck Way, Knowlhill, Shenley Lodge, Milton Keynes, MK5 8HL"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Get directions",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://www.google.com/maps/search/?api=1&query=KISS%20Gyms%20Milton%20Keynes%2C%20Unit%201%2C%201%20Roebuck%20Way%2C%20Knowlhill%2C%20MK5%208HL",
+                          "linktype": "url",
+                          "target": "_blank"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " (opens Google Maps)"
+                  }
+                ]
+              }
+            ]
+          },
+          "image": {
+            "id": null,
+            "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2024/02/Screenshot-2024-02-04-134802.png",
+            "alt": "Your coaches: Delphine and Louis"
+          },
+          "image_position": "right",
+          "tone": "tinted"
+        }
+      ]
+    }
+  },
+  {
+    "id": 12,
+    "uuid": "page-personal-trainer-mk",
+    "name": "Personal trainer in Milton Keynes",
+    "slug": "personal-trainer-milton-keynes",
+    "full_slug": "personal-trainer-milton-keynes",
+    "first_published_at": "2026-12-07T09:00:00.000Z",
+    "published_at": "2026-12-07T09:00:00.000Z",
+    "content": {
+      "_uid": "mk-page",
+      "component": "page",
+      "seo_title": "Personal Trainer in Milton Keynes for Over-40s",
+      "seo_description": "Personal trainer in Milton Keynes for adults over 40. Strength training and ELDOA at KISS Gyms Milton Keynes, Knowlhill MK5 8HL, or online.",
+      "body": [
+        {
+          "_uid": "mk-hero",
+          "component": "hero",
+          "headline": "Personal trainer in Milton Keynes for adults over 40",
+          "badge": "40+",
+          "intro": "One-to-one strength training and ELDOA spinal decompression at KISS Gyms Milton Keynes in Knowlhill, or online. Get stronger, ease back pain and keep doing what you love.",
+          "image": {
+            "id": null,
+            "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2024/02/Screenshot-2024-02-04-134802.png",
+            "alt": "Coaches Louis and Delphine standing together in the gym"
+          },
+          "primary_label": "Connect on WhatsApp",
+          "primary_link": {
+            "linktype": "url",
+            "url": "https://wa.me/",
+            "cached_url": "https://wa.me/",
+            "target": "_blank"
+          },
+          "secondary_label": "Meet your coaches",
+          "secondary_link": {
+            "linktype": "story",
+            "cached_url": "about",
+            "url": ""
+          }
+        },
+        {
+          "_uid": "mk-where",
+          "component": "text_image",
+          "heading": "Train with us at KISS Gyms Milton Keynes",
+          "body": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Sessions take place at "
+                  },
+                  {
+                    "type": "text",
+                    "text": "KISS Gyms Milton Keynes",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": ", Unit 1, 1 Roebuck Way, Knowlhill, Milton Keynes MK5 8HL."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Coaches Louis Dutch and Delphine Wolfe work one to one with adults over 40, building strength safely and easing aches with ELDOA. Can't get to the gym? We coach online too."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Get directions",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://www.google.com/maps/search/?api=1&query=KISS%20Gyms%20Milton%20Keynes%2C%20Unit%201%2C%201%20Roebuck%20Way%2C%20Knowlhill%2C%20MK5%208HL",
+                          "linktype": "url",
+                          "target": "_blank"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": " (opens Google Maps)"
+                  }
+                ]
+              }
+            ]
+          },
+          "image": {
+            "id": null,
+            "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2022/04/personal-training-coach.jpg",
+            "alt": "Louis coaching a client through a strength exercise"
+          },
+          "image_position": "right",
+          "tone": "light"
+        },
+        {
+          "_uid": "mk-services",
+          "component": "services",
+          "heading": "How we can help",
+          "intro": "",
+          "tone": "tinted",
+          "items": [
+            {
+              "_uid": "mk-service-1",
+              "component": "service",
+              "title": "Personal training for over-40s",
+              "summary": "A programme built around your body, goals and lifestyle, with one-to-one sessions to build strength safely.",
+              "link_label": "How we coach",
+              "link": {
+                "linktype": "story",
+                "cached_url": "coaching",
+                "url": ""
+              }
+            },
+            {
+              "_uid": "mk-service-2",
+              "component": "service",
+              "title": "ELDOA for back pain",
+              "summary": "Postural exercises that create space in the spine, to ease back and joint pain and improve posture.",
+              "link_label": "About ELDOA",
+              "link": {
+                "linktype": "story",
+                "cached_url": "coaching",
+                "url": ""
+              }
+            },
+            {
+              "_uid": "mk-service-3",
+              "component": "service",
+              "title": "Health and lifestyle coaching",
+              "summary": "Support with nutrition, sleep and stress, so the results last outside the gym.",
+              "link_label": "Our values",
+              "link": {
+                "linktype": "story",
+                "cached_url": "about",
+                "url": ""
+              }
+            }
+          ]
+        },
+        {
+          "_uid": "mk-quotes",
+          "component": "testimonials",
+          "heading": "What clients say",
+          "layout": "grid",
+          "items": [
+            {
+              "_uid": "mk-quote-1",
+              "component": "testimonial",
+              "quote": "I have been training with Louis for 6 years. I have never felt fitter. He keeps me motivated and I can honestly say I enjoy every training session.",
+              "name": "Alexa",
+              "photo": {
+                "id": null,
+                "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2022/04/alexa-eldoa.jpg",
+                "alt": ""
+              }
+            },
+            {
+              "_uid": "mk-quote-2",
+              "component": "testimonial",
+              "quote": "Louis is an absolutely brilliant PT. He invests time upfront to understand a client's needs before developing a bespoke programme to help them achieve their goals. Thanks to Louis, I have a better relationship with food and now understand the importance of movement for my wellbeing.",
+              "name": "Jinmi",
+              "photo": {
+                "id": null,
+                "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2022/02/Jinmi_v2-1.jpg",
+                "alt": ""
+              }
+            },
+            {
+              "_uid": "mk-quote-3",
+              "component": "testimonial",
+              "quote": "Louis is just amazing! His training style and lifestyle techniques have helped me change the way I look at weight loss. He has helped me look at myself in a totally different way and he has given me a new found level of confidence in what I can do and achieve.",
+              "name": "Mira",
+              "photo": {
+                "id": null,
+                "filename": "https://www.designedforlifecoaching.com/wp-content/uploads/2022/02/Mira.jpg",
+                "alt": ""
+              }
+            }
+          ],
+          "tone": "light"
+        },
+        {
+          "_uid": "mk-faq",
+          "component": "rich_text",
+          "body": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Questions people ask"
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 3
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Where do sessions take place?"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "At KISS Gyms Milton Keynes, Unit 1, 1 Roebuck Way, Knowlhill, MK5 8HL. We also coach online."
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 3
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Do I need to be fit already?"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "No. Your programme starts from where you are now, whether you're coming back after a long break or living with stiffness or back pain."
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 3
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "What is ELDOA?"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "ELDOA is a set of postural exercises that create space between the joints of the spine. We use it alongside strength training to ease back pain and improve posture."
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 3
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "How do I get started?"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Send us a message on WhatsApp. We'll ask about your goals and find a time to meet."
+                  }
+                ]
+              }
+            ]
+          },
+          "tone": "tinted"
+        },
+        {
+          "_uid": "mk-cta",
+          "component": "call_to_action",
+          "heading": "Ready to start?",
+          "text": "Message us on WhatsApp and tell us what you'd like to change. We'll reply personally.",
+          "button_label": "Connect on WhatsApp",
+          "button_link": {
+            "linktype": "url",
+            "url": "https://wa.me/",
+            "cached_url": "https://wa.me/",
+            "target": "_blank"
+          },
+          "tone": "dark"
+        }
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "uuid": "page-8",
+    "name": "Thank you",
+    "slug": "thank-you",
+    "full_slug": "thank-you",
+    "first_published_at": "2026-10-16T09:00:00.000Z",
+    "published_at": "2026-10-16T09:00:00.000Z",
+    "content": {
+      "_uid": "page-71",
+      "component": "page",
+      "body": [
+        {
+          "_uid": "page-69",
+          "component": "rich_text",
+          "body": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Thanks, your message is on its way"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "We'll be in touch soon. In the meantime, have a look at our latest articles."
+                  }
+                ]
+              }
+            ]
+          },
+          "tone": "light"
+        },
+        {
+          "_uid": "page-70",
+          "component": "latest_posts",
+          "heading": "Latest from the blog",
+          "count": "3",
+          "tone": "tinted"
+        }
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "uuid": "page-9",
+    "name": "Privacy policy",
+    "slug": "privacy-policy",
+    "full_slug": "privacy-policy",
+    "first_published_at": "2026-10-16T09:00:00.000Z",
+    "published_at": "2026-10-16T09:00:00.000Z",
+    "content": {
+      "_uid": "page-73",
+      "component": "page",
+      "seo_title": "Privacy policy",
+      "body": [
+        {
+          "_uid": "page-72",
+          "component": "rich_text",
+          "body": {
+            "type": "doc",
+            "content": [
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "About this Privacy Policy"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "This Privacy Policy describes our policies and procedures on the collection, use and disclosure of your information when you use the Designed For Life Coaching Website, hereinafter “Website” (accessible from "
+                  },
+                  {
+                    "type": "text",
+                    "text": "www.designedforlifecoaching.com",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "/",
+                          "linktype": "url",
+                          "target": "_self"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": ") and tells you about your privacy rights and how the law protects you."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "We primarily use your Personal Data to help us provide a better experience for you on our Website and to provide you the services and/or information you may have requested."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Information that does not identify you personally, but that may assist in providing us broad overviews of our customer base, will be used for market research or marketing efforts. Such information may include, but is not limited to, interests based on your cookies."
+                  },
+                  {
+                    "type": "hard_break"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Our Website may link out to other websites or mobile applications, but this Privacy Policy does not and will not apply to any of those linked websites or applications."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "By continuing to use our Website, you acknowledge that you have had the chance to review and consider this Privacy Policy, and you acknowledge that you agree to it. This means that you also consent to the collection and use of information and the method of disclosure as described in this Privacy Policy. You further acknowledge, agree and accept that no transmission of information or data via the internet is not always completely secure, no matter what steps are taken. You acknowledge, agree and accept that we do not guarantee or warrant the security of any information that you provide to us, and that you transmit such information at your own risk."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "If you do not understand the Privacy Policy or do not agree to it, then you agree to immediately cease your use of our Website."
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Your Personal Data"
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 3
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "What data is collected and how is it collected?"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "The only personal data this Website is collecting are your name and email address when you:"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Submit a comment on a blog post"
+                  },
+                  {
+                    "type": "hard_break"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Sent a message through the contact form"
+                  },
+                  {
+                    "type": "hard_break"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Sign up to get a freebie or to join the mailing list"
+                  },
+                  {
+                    "type": "hard_break"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Usage data is also collected automatically via the use of Cookies (see below)"
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 3
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "How is this data being used?"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Names and emails collected through a comment or contact form are never used other than to reply to the comment or query."
+                  },
+                  {
+                    "type": "hard_break"
+                  },
+                  {
+                    "type": "text",
+                    "text": "When downloading a freebie or joining the mailing list, an automated email is sent to you to ask explicitly for your consent to be added to our weekly newsletter. If you do not opt-in by clicking on the ‘confirm subscription’ button on the confirmation email, your name and email will not be added to the mailing list."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "There are no third-party advertisers collecting your Personal Data on this Website. We will never share or sell your data in any ways with third-party organisations. We do not collect data for advertising purposes."
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Your Usage Data"
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 3
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Cookies for a better browsing experience"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Cookies are small files that are placed on your computer, mobile device or any other device by a website, containing the details of your browsing history on that website among its many uses."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Cookies are mainly used to improve your experience using this Website, offering a more personalised browsing experience and memorising the choices you made previously for your convenience. For example, cookies remember a user’s name or email address when you send a comment, so you don’t have to enter this again next time."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You can manage these cookies through the settings of your browser on your device."
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 3
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Cookies and Google Analytics"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Cookies and similar tracking technologies are also used for security purposes, to track the activity on our Website and store usage data to analyse through Google Analytics. Usage data may include information such as your device's Internet Protocol address (e.g. IP address), browser type, browser version, mobile type/operating system, the pages of our Website that you visit, the time and date of your visit, the time spent on those pages, unique device identifiers and other diagnostic data."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "IP addresses are being anonymized so this data doesn’t identify you personally. It helps us to monitor usage and identify what users are the most interested in so that we can publish more similar content."
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 3
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Social network plugins"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "This Website incorporates plugins and/or buttons for social networks, in order to allow easy sharing of content on your favourite social networks. Cookies may be set if you make voluntary use of the plugin."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Other social media platform widgets may also track users’ activity to help us learn more about our audience and improve our services. Please note that if you browse while being logged into the social network, then you have already consented to the use of cookies conveyed through this Website at the time that you registered with the particular social network."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "The collection and use of information obtained by means of the plugin are governed by the respective privacy policies of the social networks (please refers to the social networks’ own Privacy Policies)."
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 3
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Gravatar"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "When visitors leave a comment on our Website, we collect the data shown in the comments form, and also the visitor’s IP address and browser user agent string to help spam detection."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "An anonymized string created from your email address (also called a hash) may be provided to the Gravatar service to see if you are using it. The Gravatar service privacy policy is available here: "
+                  },
+                  {
+                    "type": "text",
+                    "text": "https://automattic.com/privacy/",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "https://automattic.com/privacy/",
+                          "linktype": "url",
+                          "target": "_self"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": ". After approval of your comment, your profile picture is visible to the public in the context of your comment."
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 3
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Revoking Cookies"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You can easily block cookies by clicking ‘No’ on the cookie notice when you visit this site. If you want to revoke your cookie consent, please click the button below:"
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Accessing your data"
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 3
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Where is your data processed and stored?"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Your information, including personal data and usage data, is processed in the United Kingdom where our Website is hosted. We use third-party providers to host this Website and for other services such as data analysis and email marketing. So, your information may be transferred to — and maintained on — computers located outside the United Kingdom. By signing to the newsletter and agreeing to the use of Cookies on this Website, you give us consent to this transfer."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "We make sure that your data is treated securely and in accordance with this Privacy Policy and no transfer of your Personal Data will take place to an organisation or a country unless there are adequate controls in place including the security of your data and other personal information."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "In the event of a breach of your Personal Data, you will be notified in a reasonable time frame, but in no event later than two weeks, and we will follow all applicable laws regarding such breach."
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 3
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "How long is your data kept?"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Google Analytics usage data is retained for 26 months."
+                  },
+                  {
+                    "type": "hard_break"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Accepted cookies expire after 1 year. Rejected cookies expire after 1 month."
+                  },
+                  {
+                    "type": "hard_break"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Personal Data for the subscription to the newsletter is kept until the user decides to unsubscribe. Data from unsubscribed users is deleted after 1 month. Data from subscribers who do not engage with any emails are deleted after 1 year."
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 3
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Your rights to your data"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You have the right to know the personal data we hold for you and you also have the right to be forgotten meaning you can ask for your data to be deleted."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "If you wish to modify or delete any information we may have about you, or you wish to simply access any information we have about you, you may reach out to us at the following email address: "
+                  },
+                  {
+                    "type": "text",
+                    "text": "email@louisdutch.com",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "mailto:email@louisdutch.com",
+                          "linktype": "url",
+                          "target": "_self"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "If you wish to opt-out of the newsletter, you can unsubscribe at any time by clicking on the link at the bottom of each of these communications. You can also notify us by sending an email to: "
+                  },
+                  {
+                    "type": "text",
+                    "text": "email@louisdutch.com",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "mailto:email@louisdutch.com",
+                          "linktype": "url",
+                          "target": "_self"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "."
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Children's Privacy"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Our Website does not address anyone under the age of 13. We do not knowingly collect personally identifiable information from anyone under the age of 13. If you are a parent or guardian and you are aware that your child has provided us with Personal Data, please contact us. If we become aware that we have collected Personal Data from anyone under the age of 13 without verification of parental consent, we will take steps to remove that information from our servers."
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Links to Other Websites"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Our Website may contain links to other websites that are not operated by us. If you click on a third-party link, you will be directed to that third party's site. We strongly advise you to review the Privacy Policy of every site you visit."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "We have no control over and assume no responsibility for the content, privacy policies or practices of any third-party sites or services."
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Changes to this Privacy Policy"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page."
+                  },
+                  {
+                    "type": "hard_break"
+                  },
+                  {
+                    "type": "text",
+                    "text": "We will let you know via email and/or a prominent notice on our Website, prior to the change becoming effective and update the \"Last updated\" date at the top of this Privacy Policy."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You are advised to review this Privacy Policy periodically for any changes. Changes to this Privacy Policy are effective when they are posted on this page."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Last update: 1 March 2022",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Contact Us"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "If you have any questions about this Privacy Policy or the way we collect information from you, or if you would like to launch a complaint about anything related to this Privacy Policy, you may contact us at the following email address: "
+                  },
+                  {
+                    "type": "text",
+                    "text": "email@louisdutch.com",
+                    "marks": [
+                      {
+                        "type": "link",
+                        "attrs": {
+                          "href": "mailto:email@louisdutch.com",
+                          "linktype": "url",
+                          "target": "_self"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "text",
+                    "text": "."
+                  }
+                ]
+              }
+            ]
+          },
+          "tone": "light"
+        }
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "uuid": "page-10",
+    "name": "Blog",
+    "slug": "blog",
+    "full_slug": "blog/",
+    "first_published_at": "2026-10-16T09:00:00.000Z",
+    "published_at": "2026-10-16T09:00:00.000Z",
+    "content": {
+      "_uid": "page-76",
+      "component": "page",
+      "seo_description": "Practical articles on strength, pain relief, nutrition, sleep and stress from coaches Louis and Delphine.",
+      "body": [
+        {
+          "_uid": "page-74",
+          "component": "latest_posts",
+          "heading": "",
+          "count": "all",
+          "tone": "light"
+        },
+        {
+          "_uid": "page-75",
+          "component": "newsletter_signup",
+          "heading": "Healthy advice, once a week",
+          "text": "Short, practical tips on movement, food and stress, straight to your inbox.",
+          "button_label": "Sign me up",
+          "form_action": "https://assets.mailerlite.com/jsonp/000000/forms/000000000000000000/subscribe",
+          "tone": "dark"
+        }
+      ],
+      "hide_title": true
+    }
+  }
+]

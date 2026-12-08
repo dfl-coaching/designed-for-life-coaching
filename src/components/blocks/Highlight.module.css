@@ -1,0 +1,33 @@
+.highlight {
+  display: grid;
+  gap: var(--space-s) var(--space-l);
+  align-items: center;
+  padding: var(--space-l) 0 var(--space-l) var(--space-l);
+  border-left: 6px solid var(--color-amber);
+}
+
+@media (min-width: 720px) {
+  .highlight {
+    grid-template-columns: auto 1fr;
+  }
+}
+
+/* The badge repeats what the sentence already says ("adults over 40"), so it is
+   decorative for screen readers. */
+.badge {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 2.5rem + 5vw, 6.5rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--color-primary);
+}
+
+.text {
+  max-width: 40ch;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+}

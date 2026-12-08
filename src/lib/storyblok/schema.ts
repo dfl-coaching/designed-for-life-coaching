@@ -56,6 +56,24 @@ const SECTION_BLOCKS = [
   'contact_form',
   'rich_text',
   'latest_posts',
+  'coaches',
+  'values',
+  'cta_newsletter',
+  'highlight',
+  'training_videos',
+] as const;
+
+/** Icons available on value cards. Drawn in src/components/blocks/ValueIcon.tsx. */
+export const VALUE_ICONS = [
+  { name: 'Leaf (natural)', value: 'leaf' },
+  { name: 'Apple (food)', value: 'apple' },
+  { name: 'Kettlebell (strength)', value: 'kettlebell' },
+  { name: 'Breath (calm)', value: 'breath' },
+  { name: 'Globe (planet)', value: 'globe' },
+  { name: 'Sunrise (potential)', value: 'sunrise' },
+  { name: 'Heart (wellbeing)', value: 'heart' },
+  { name: 'Moon (sleep)', value: 'moon' },
+  { name: 'Spine (ELDOA, posture)', value: 'spine' },
 ] as const;
 
 export const blocks = {
@@ -65,6 +83,10 @@ export const blocks = {
     kind: 'contentType',
     fields: {
       body: { type: 'bloks', allow: SECTION_BLOCKS, description: 'Sections, top to bottom.' },
+      hide_title: {
+        type: 'boolean',
+        description: 'Hide the page name when the page has no hero, e.g. the Blog. It stays available to screen readers and search engines.',
+      },
       seo_title: { type: 'text', maxLength: 60, description: 'Title shown in Google. Leave empty to use the page name.' },
       seo_description: { type: 'textarea', maxLength: 160, description: 'One or two sentences shown under the title in Google.' },
     },
@@ -82,12 +104,34 @@ export const blocks = {
       seo_description: { type: 'textarea', maxLength: 160 },
     },
   },
+  video: {
+    displayName: 'Training video',
+    kind: 'contentType',
+    previewField: 'title',
+    fields: {
+      title: { type: 'text', required: true, maxLength: 70, description: 'Short and clear, e.g. "Farmer\'s walk: grip and posture".' },
+      summary: { type: 'textarea', maxLength: 160, description: 'One sentence under the video: what it shows or who it helps.' },
+      video_file: {
+        type: 'asset',
+        description: 'Upload an MP4 here, OR paste an Instagram link below (not both). Keep clips short and compressed, ideally under a minute.',
+      },
+      instagram_url: {
+        type: 'text',
+        description: 'Link to an Instagram reel or post, e.g. https://www.instagram.com/reel/ABC123/. It only loads when a visitor presses play.',
+      },
+      poster: { type: 'asset', description: 'Cover image shown before the video plays. Add a short description in its alt text.' },
+      captions: {
+        type: 'asset',
+        description: 'Subtitles file (.vtt) for an uploaded video with speech. Needed for deaf and hard-of-hearing visitors (WCAG 1.2.2).',
+      },
+    },
+  },
   site_config: {
     displayName: 'Site settings',
     kind: 'contentType',
     fields: {
       site_name: { type: 'text', required: true },
-      logo: { type: 'asset' },
+      tagline: { type: 'text', maxLength: 50, description: 'Short line under the site name in the header, e.g. "Health and Exercise Coaching for 40+".' },
       navigation: { type: 'bloks', allow: ['nav_link'], description: 'Links in the top menu.' },
       footer_text: { type: 'textarea' },
       footer_links: { type: 'bloks', allow: ['nav_link'], description: 'Social media and other footer links.' },
@@ -101,6 +145,7 @@ export const blocks = {
     previewField: 'headline',
     fields: {
       headline: { type: 'text', required: true, maxLength: 80 },
+      badge: { type: 'text', maxLength: 6, description: 'Optional big marker shown beside the intro, e.g. "40+". Highlights who the coaching is for.' },
       intro: { type: 'textarea', maxLength: 300 },
       image: { type: 'asset' },
       primary_label: { type: 'text', description: 'Main button text, e.g. "Book a free call".' },
@@ -158,6 +203,15 @@ export const blocks = {
     fields: {
       heading: { type: 'text' },
       items: { type: 'bloks', allow: ['testimonial'] },
+      layout: {
+        type: 'option',
+        description: 'Moving strip glides slowly sideways and pauses on hover; visitors can pause it, and it stays still for anyone who prefers reduced motion.',
+        options: [
+          { name: 'Cards in a grid', value: 'grid' },
+          { name: 'Moving strip', value: 'carousel' },
+        ],
+        defaultValue: 'grid',
+      },
       tone,
     },
   },
@@ -216,6 +270,59 @@ export const blocks = {
       tone,
     },
   },
+  cta_newsletter: {
+    displayName: 'Call to action + newsletter (side by side)',
+    kind: 'nestable',
+    previewField: 'heading',
+    fields: {
+      heading: { type: 'text', required: true },
+      text: { type: 'textarea' },
+      button_label: { type: 'text', required: true },
+      button_link: { type: 'multilink', required: true },
+      newsletter_heading: { type: 'text', required: true },
+      newsletter_text: { type: 'textarea' },
+      newsletter_button_label: { type: 'text', required: true },
+      form_action: {
+        type: 'text',
+        required: true,
+        description: 'Form URL from MailerLite (or Kit or Mailchimp). Set up once; you should not need to change it.',
+      },
+      success_message: { type: 'text', maxLength: 160 },
+      tone,
+    },
+  },
+  highlight: {
+    displayName: 'Highlight statement',
+    kind: 'nestable',
+    previewField: 'text',
+    fields: {
+      badge: { type: 'text', maxLength: 6, description: 'A short, bold marker shown large beside the statement, e.g. "40+".' },
+      text: { type: 'textarea', required: true, maxLength: 220, description: 'One sentence that says who you help and how.' },
+      tone,
+    },
+  },
+  training_videos: {
+    displayName: 'Training videos',
+    kind: 'nestable',
+    previewField: 'heading',
+    fields: {
+      heading: { type: 'text' },
+      intro: { type: 'textarea' },
+      count: {
+        type: 'option',
+        description: 'Videos are listed newest first. Add new ones in the Videos folder.',
+        options: [
+          { name: '3 videos', value: '3' },
+          { name: '6 videos', value: '6' },
+          { name: 'All videos', value: 'all' },
+        ],
+        defaultValue: 'all',
+      },
+      link_label: { type: 'text', description: 'Optional button under the videos, e.g. "See all training videos".' },
+      link: { type: 'multilink' },
+      tone,
+    },
+  },
   rich_text: {
     displayName: 'Text',
     kind: 'nestable',
@@ -242,6 +349,51 @@ export const blocks = {
       tone,
     },
   },
+  coaches: {
+    displayName: 'Coaches (side by side)',
+    kind: 'nestable',
+    previewField: 'heading',
+    fields: {
+      heading: { type: 'text' },
+      items: { type: 'bloks', allow: ['coach'], description: 'Shown side by side on larger screens.' },
+      tone,
+    },
+  },
+  coach: {
+    displayName: 'Coach',
+    kind: 'nestable',
+    previewField: 'name',
+    fields: {
+      name: { type: 'text', required: true },
+      role: { type: 'text', description: 'One short line under the name.' },
+      photo: { type: 'asset' },
+      bio: { type: 'richtext', required: true, description: 'Keep it short: three short paragraphs at most.' },
+      social: { type: 'bloks', allow: ['nav_link'], description: 'Instagram profiles. Label is the handle, e.g. @dflcoaching. Set the link to open in a new tab.' },
+    },
+  },
+  values: {
+    displayName: 'Flip cards (values, services)',
+    kind: 'nestable',
+    previewField: 'heading',
+    fields: {
+      heading: { type: 'text' },
+      intro: { type: 'textarea' },
+      items: { type: 'bloks', allow: ['value'] },
+      anchor: { type: 'text', description: 'Optional link name, e.g. "values" lets other pages link to /about/#values.' },
+      tone,
+    },
+  },
+  value: {
+    displayName: 'Flip card',
+    kind: 'nestable',
+    previewField: 'title',
+    fields: {
+      title: { type: 'text', required: true, maxLength: 40, description: 'Shown on the front of the card.' },
+      image: { type: 'asset', description: 'Optional photo on the front of the card.' },
+      icon: { type: 'option', options: VALUE_ICONS, defaultValue: 'leaf' },
+      description: { type: 'textarea', required: true, maxLength: 160, description: 'Revealed when the card is flipped. One or two sentences.' },
+    },
+  },
   nav_link: {
     displayName: 'Link',
     kind: 'nestable',
@@ -249,6 +401,15 @@ export const blocks = {
     fields: {
       label: { type: 'text', required: true },
       link: { type: 'multilink', required: true },
+      style: {
+        type: 'option',
+        description: 'Button makes this link stand out, e.g. "Book a free call". Use it for one link at most.',
+        options: [
+          { name: 'Plain link', value: 'link' },
+          { name: 'Button', value: 'button' },
+        ],
+        defaultValue: 'link',
+      },
     },
   },
 } as const satisfies Record<string, BlockDef>;

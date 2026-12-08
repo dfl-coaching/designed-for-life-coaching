@@ -1,6 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
-
-const PAGES = ['/', '/coaching/', '/about/', '/blog/', '/blog/why-strength-matters/', '/contact/', '/thank-you/'];
+import type { Page } from '@playwright/test';
+import { PAGES, SAMPLE_POST, expect, test } from './fixtures';
 
 async function hasHorizontalOverflow(page: Page): Promise<boolean> {
   return page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
@@ -35,10 +34,10 @@ test('internal links all lead to real pages', async ({ page, request }) => {
 
 test('blog listing links through to the article', async ({ page }) => {
   await page.goto('/blog/');
-  await page.getByRole('link', { name: 'Why strength matters as we age' }).click();
+  await page.getByRole('link', { name: SAMPLE_POST.title }).click();
 
-  await expect(page).toHaveURL(/\/blog\/why-strength-matters\/$/);
-  await expect(page.getByRole('heading', { level: 1, name: 'Why strength matters as we age' })).toBeVisible();
+  await expect(page).toHaveURL(new RegExp(`${SAMPLE_POST.path}$`));
+  await expect(page.getByRole('heading', { level: 1, name: SAMPLE_POST.title })).toBeVisible();
 });
 
 test('newsletter form posts to the configured provider', async ({ page }) => {

@@ -1,0 +1,164 @@
+.header {
+  max-width: var(--width-prose);
+  margin-bottom: var(--space-l);
+}
+
+.header > * + * {
+  margin-top: var(--space-s);
+}
+
+/* 1 column on phones, 2 on tablets, 3 on larger screens. */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-l) var(--space-m);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+@media (min-width: 560px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-card);
+  color: var(--color-text);
+  border: 2px solid var(--card-edge);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+}
+
+/* Same frame for every card. Container units let the Instagram player size itself to the card. */
+.media {
+  position: relative;
+  container-type: inline-size;
+  background: var(--color-navy-900);
+}
+
+.video,
+.cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+}
+
+.video {
+  /* Whole frame stays visible, portrait phone clips and landscape alike. */
+  object-fit: contain;
+  background: var(--color-navy-900);
+}
+
+.cover {
+  position: relative;
+}
+
+.poster,
+.posterBlank {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.posterBlank {
+  background: linear-gradient(160deg, var(--color-navy-600), var(--color-navy-900));
+}
+
+/* Instagram's player: the reel (9:16) plus its header and footer. */
+.frame {
+  display: block;
+  width: 100%;
+  height: calc(100cqi * 16 / 9 + 13rem);
+  border: 0;
+  background: #ffffff;
+}
+
+/* The play button covers the whole cover, so a tap anywhere plays; the round icon is the visual cue. */
+.play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 0;
+  color: var(--color-navy-900);
+  background: linear-gradient(to top, rgb(11 31 58 / 0.45), transparent 60%);
+  border: 0;
+  cursor: pointer;
+}
+
+.play svg {
+  box-sizing: content-box;
+  padding: 1rem 0.9rem 1rem 1.1rem;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
+  transition: transform 150ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .play:hover svg {
+    transform: scale(1.08);
+  }
+}
+
+.play:focus-visible {
+  outline: 3px solid var(--color-amber);
+  outline-offset: -6px;
+}
+
+.badge {
+  position: absolute;
+  left: var(--space-s);
+  bottom: var(--space-s);
+  padding: 0.25em 0.8em;
+  font-size: var(--step--1);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-navy-900);
+  background: #ffffff;
+  border-radius: 999px;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  padding: var(--space-m);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.summary {
+  color: var(--color-muted);
+}
+
+.external {
+  margin-top: auto;
+  padding-top: var(--space-2xs);
+  font-weight: 700;
+  color: var(--color-link);
+}
+
+.more {
+  margin-top: var(--space-l);
+}

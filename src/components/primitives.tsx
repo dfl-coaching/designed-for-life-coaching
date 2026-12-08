@@ -43,13 +43,15 @@ export function ButtonLink({ link, label, variant = 'primary' }: ButtonLinkProps
   const resolved = resolveLink(link);
   if (!resolved || !label) return null;
 
+  const opensNewTab = resolved.external && link?.target === '_blank';
   return (
     <a
       href={resolved.href}
       className={`button button-${variant}`}
-      {...(resolved.external && link?.target === '_blank' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      {...(opensNewTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
     >
       {label}
+      {opensNewTab && <span className="visually-hidden"> (opens in a new tab)</span>}
     </a>
   );
 }
@@ -75,10 +77,4 @@ export function RichText({ doc, className = 'prose' }: { doc: RichTextDoc | unde
   const html = renderRichText(doc);
   if (!html) return null;
   return <div className={className} dangerouslySetInnerHTML={{ __html: html }} />;
-}
-
-export function formatDate(iso: string): string {
-  const date = new Date(iso.replace(' ', 'T'));
-  if (Number.isNaN(date.getTime())) return '';
-  return new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
 }

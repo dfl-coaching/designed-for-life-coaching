@@ -1,0 +1,206 @@
+.header {
+  max-width: var(--width-prose);
+  margin-bottom: var(--space-l);
+}
+
+.header > * + * {
+  margin-top: var(--space-s);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-m);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* 1 column on phones, 2 on tablets, 3 on larger screens: six cards make a neat 3 x 2. */
+@media (min-width: 560px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.card {
+  position: relative;
+  display: grid; /* the faces fill the row, so every card in a row is the same height */
+  perspective: 1200px;
+  transition: transform 200ms ease;
+}
+
+/* A gentle lift on hover, so the card feels like something you can pick up. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.title {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+
+/* The real control: an invisible button over the whole card, so a tap anywhere flips it. */
+.toggle {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.toggle:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* Both faces share one grid cell, so the card grows to fit the longer side and text is
+   never clipped, even with increased text spacing (WCAG 1.4.12). */
+.inner {
+  display: grid;
+  min-height: 14rem;
+  transform-style: preserve-3d;
+  transition: transform 650ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.card[data-flipped] .inner {
+  transform: rotateY(180deg);
+}
+
+.face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-l) var(--space-m);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  transition: box-shadow 200ms ease, border-color 150ms ease;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.front {
+  justify-content: flex-end;
+  overflow: hidden;
+  background: var(--color-card);
+  color: var(--color-text);
+  border: 2px solid var(--card-edge);
+}
+
+.card:hover .face {
+  box-shadow: var(--card-shadow-raised);
+}
+
+.card:hover .front {
+  border-color: var(--color-primary);
+}
+
+.back {
+  justify-content: center;
+  background: var(--card-back-bg);
+  color: var(--card-back-text, var(--color-navy-900));
+  border: 2px solid var(--card-edge);
+  border-top: 5px solid var(--color-navy-700); /* tells the revealed side apart from the white front */
+  transform: rotateY(180deg);
+}
+
+.frontBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* With a photo, the photo runs edge to edge across the top of the card. */
+.front[data-has-image] {
+  padding: 0;
+}
+
+.front[data-has-image] .frontBody {
+  padding: var(--space-m);
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.icon {
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: auto;
+  color: var(--color-primary);
+}
+
+.front[data-has-image] .icon {
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: var(--space-2xs);
+}
+
+.frontTitle {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.hint {
+  align-self: flex-start;
+  padding: 0.2em 0.75em;
+  font-size: var(--step--1);
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--hint-bg);
+  border-radius: 999px;
+}
+
+.backTitle {
+  font-size: var(--step--1);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-navy-700);
+}
+
+.description {
+  font-size: var(--step-0-5);
+  line-height: 1.45;
+}
+
+/* Reduced motion: a quick cross-fade instead of the 3D flip. */
+@media (prefers-reduced-motion: reduce) {
+  .inner,
+  .card[data-flipped] .inner {
+    transform: none;
+  }
+
+  .back {
+    transform: none;
+    opacity: 0;
+    transition: opacity 150ms linear;
+  }
+
+  .card[data-flipped] .back {
+    opacity: 1;
+  }
+
+  .card[data-flipped] .front {
+    opacity: 0;
+  }
+}

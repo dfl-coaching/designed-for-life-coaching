@@ -46,11 +46,6 @@
   border-radius: var(--radius);
 }
 
-.date {
-  font-size: var(--step--1);
-  color: var(--color-muted);
-}
-
 .excerpt {
   color: var(--color-muted);
 }

@@ -2,21 +2,23 @@
   padding-block: var(--space-section);
 }
 
+.compact {
+  padding-block: var(--space-m);
+}
+
 .light {
-  background: var(--color-chalk);
-  color: var(--color-ink);
+  background: var(--color-bg);
+  color: var(--color-text);
 }
 
 .tinted {
-  background: var(--color-mist);
-  color: var(--color-ink);
+  background: var(--color-tint);
+  color: var(--color-text);
 }
 
+/* Dark tone tokens live in the global .on-dark class, applied in Section.tsx. */
 .dark {
-  background: var(--color-ink);
-  color: var(--color-chalk);
-  --color-link: var(--color-lichen-light);
-  --color-muted: var(--color-mist-strong);
+  background: var(--dark-bg);
 }
 
 .wide,

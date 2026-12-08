@@ -1,4 +1,4 @@
-import { Img, formatDate } from '../primitives';
+import { Img } from '../primitives';
 import { Section, headingId } from '../Section';
 import type { BlockProps } from './types';
 import styles from './LatestPosts.module.css';
@@ -21,11 +21,6 @@ export function LatestPosts({ blok, ctx }: BlockProps<'latest_posts'>) {
           {posts.map((post) => (
             <li key={post.href} className={styles.item}>
               <Img asset={post.coverImage} sizes="(min-width: 960px) 30vw, 100vw" className={styles.image} />
-              {post.publishedOn && (
-                <time dateTime={post.publishedOn.replace(' ', 'T')} className={styles.date}>
-                  {formatDate(post.publishedOn)}
-                </time>
-              )}
               <h3 className="heading-3">
                 <a href={post.href} className={styles.link}>
                   {post.title}

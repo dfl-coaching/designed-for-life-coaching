@@ -3,13 +3,18 @@ import type { Blok, RenderContext } from '@/lib/storyblok/types';
 import { RichText } from './primitives';
 import { Section } from './Section';
 import { CallToAction } from './blocks/CallToAction';
+import { Coaches } from './blocks/Coaches';
+import { CtaNewsletter } from './blocks/CtaNewsletter';
 import { ContactForm } from './blocks/ContactForm';
 import { Hero } from './blocks/Hero';
+import { Highlight } from './blocks/Highlight';
 import { LatestPosts } from './blocks/LatestPosts';
 import { NewsletterSignup } from './blocks/NewsletterSignup';
 import { Services } from './blocks/Services';
 import { Testimonials } from './blocks/Testimonials';
 import { TextImage } from './blocks/TextImage';
+import { TrainingVideos } from './blocks/TrainingVideos';
+import { Values } from './blocks/Values';
 import type { BlockComponent, BlockProps } from './blocks/types';
 
 function RichTextSection({ blok }: BlockProps<'rich_text'>) {
@@ -34,6 +39,11 @@ const registry: { [N in BlockName]?: BlockComponent<N> } = {
   contact_form: ContactForm,
   rich_text: RichTextSection,
   latest_posts: LatestPosts,
+  training_videos: TrainingVideos,
+  coaches: Coaches,
+  values: Values,
+  cta_newsletter: CtaNewsletter,
+  highlight: Highlight,
 };
 
 export function getBlockComponent(name: string): BlockComponent<BlockName> | undefined {

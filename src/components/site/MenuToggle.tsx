@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useState, type FocusEvent } from 'react';
 import type { NavItem } from './SiteHeader';
 import styles from './SiteHeader.module.css';
 
@@ -24,8 +24,20 @@ export function MenuToggle({ items }: { items: readonly NavItem[] }) {
     return () => document.removeEventListener('keydown', closeOnEscape);
   }, [open]);
 
+  // The open menu overlays the page, so close it once focus moves on. Otherwise it
+  // could cover the element a keyboard user tabs to next (WCAG 2.4.11).
+  const closeWhenFocusLeaves = (event: FocusEvent<HTMLElement>) => {
+    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
+  };
+
   return (
-    <nav aria-label="Main" className={styles.nav} data-enhanced={enhanced || undefined} data-open={open || undefined}>
+    <nav
+      aria-label="Main"
+      className={styles.nav}
+      data-enhanced={enhanced || undefined}
+      data-open={open || undefined}
+      onBlur={closeWhenFocusLeaves}
+    >
       {enhanced && (
         <button type="button" className={styles.toggle} aria-expanded={open} aria-controls={listId} onClick={() => setOpen((value) => !value)}>
           {open ? 'Close menu' : 'Menu'}
@@ -34,8 +46,14 @@ export function MenuToggle({ items }: { items: readonly NavItem[] }) {
       <ul id={listId} className={styles.list} role="list">
         {items.map((item) => (
           <li key={item.href}>
-            <a href={item.href} className={styles.link} aria-current={isCurrent(pathname, item.href) ? 'page' : undefined}>
+            <a
+              href={item.href}
+              className={item.emphasis ? `${styles.link} ${styles.cta}` : styles.link}
+              aria-current={isCurrent(pathname, item.href) ? 'page' : undefined}
+              {...(item.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
               {item.label}
+              {item.newTab && <span className="visually-hidden"> (opens in a new tab)</span>}
             </a>
           </li>
         ))}

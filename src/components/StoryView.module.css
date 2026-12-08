@@ -24,15 +24,28 @@
   text-wrap: balance;
 }
 
-.date {
-  color: var(--color-muted);
+/* Every image in an article (cover and body) is the same width and the same 3:2 shape,
+   filled and cropped from the centre, with a border and shadow so it stands out.
+   To change what a crop keeps, re-crop the image in Storyblok's image editor. */
+.cover,
+.body img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center;
+  border: 2px solid var(--card-edge);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
 }
 
 .cover {
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius);
   margin-bottom: var(--space-l);
+}
+
+.body img {
+  margin-block: var(--space-m);
 }
 
 .body {

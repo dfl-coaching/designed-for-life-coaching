@@ -19,7 +19,10 @@ export function ContactForm({ blok, ctx }: BlockProps<'contact_form'>) {
         </h2>
         {blok.text && <p className="lead">{blok.text}</p>}
 
-        <form action={WEB3FORMS_ENDPOINT} method="post" className={styles.form}>
+        <form action={WEB3FORMS_ENDPOINT} method="post" className={styles.form} aria-labelledby={headingId(blok)} aria-describedby={id('hint')}>
+          <p id={id('hint')} className={styles.hint}>
+            All fields are required.
+          </p>
           <input type="hidden" name="access_key" value={ctx.contactFormKey} />
           <input type="hidden" name="subject" value="New enquiry from the website" />
           <input type="hidden" name="redirect" value={`${ctx.siteUrl}/thank-you/`} />

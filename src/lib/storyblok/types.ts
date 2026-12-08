@@ -71,6 +71,7 @@ export type Story<C extends Blok = Blok> = {
 export type PageStory = Story<BlockOf<'page'>>;
 export type PostStory = Story<BlockOf<'post'>>;
 export type SiteConfigStory = Story<BlockOf<'site_config'>>;
+export type VideoStory = Story<BlockOf<'video'>>;
 
 export type PostSummary = {
   title: string;
@@ -80,9 +81,25 @@ export type PostSummary = {
   coverImage?: Asset;
 };
 
+/** Where a video plays from. A video with neither file nor link shows as "coming soon". */
+export type VideoSource =
+  | { kind: 'file'; src: string; captions?: string }
+  | { kind: 'instagram'; embedUrl: string; pageUrl: string }
+  | { kind: 'none' };
+
+export type VideoSummary = {
+  id: string;
+  title: string;
+  summary?: string;
+  poster?: Asset;
+  source: VideoSource;
+  publishedOn: string;
+};
+
 /** Data fetched once per page and shared with blocks that need more than their own fields. */
 export type RenderContext = {
   posts: readonly PostSummary[];
+  videos: readonly VideoSummary[];
   contactFormKey?: string;
   siteUrl: string;
 };

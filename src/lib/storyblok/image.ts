@@ -1,7 +1,7 @@
 import type { Asset } from './types';
 
 const STORYBLOK_ASSET_HOST = /^https:\/\/a(-[a-z]+)?\.storyblok\.com\//;
-const DIMENSIONS_IN_PATH = /\/(\d+)x(\d+)\//;
+const DIMENSIONS_IN_PATH = /\/(\d+)x(\d+)\//i;
 
 export type ResponsiveImage = {
   src: string;

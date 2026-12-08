@@ -1,3 +1,4 @@
+import { isWhatsAppLink, whatsappUrl } from '@/lib/whatsapp';
 import type { MultiLink, PostStory, PostSummary, Story } from './types';
 
 export const HOME_SLUG = 'home';
@@ -64,6 +65,8 @@ export function resolveLink(link: MultiLink | undefined): ResolvedLink | null {
     case 'asset': {
       const url = link.url || link.cached_url;
       if (!url) return null;
+      // WhatsApp links always use the number and message set in src/lib/whatsapp.ts.
+      if (isWhatsAppLink(url)) return { href: whatsappUrl(), external: true };
       return { href: url, external: /^https?:\/\//.test(url) };
     }
     default:
