@@ -26,8 +26,8 @@ test.describe('client stories strip', () => {
   test('reads each testimonial once to screen readers', async ({ page }) => {
     await page.goto('/client-stories/');
     const region = page.getByRole('region', { name: 'In their own words: moving strip' });
-    // The loop's duplicate cards are aria-hidden, so only the nine real ones are list items.
-    await expect(region.getByRole('listitem')).toHaveCount(9);
+    // The loop's duplicate cards are aria-hidden, so only the six real ones are list items.
+    await expect(region.getByRole('listitem')).toHaveCount(6);
   });
 
   test('shows a story without a name, with its detail line and photo', async ({ page }) => {
@@ -40,8 +40,8 @@ test.describe('client stories strip', () => {
   test('keeps the same pace however many stories there are', async ({ page }) => {
     await page.goto('/client-stories/');
     const track = page.getByRole('region', { name: 'In their own words: moving strip' }).getByRole('list');
-    // 9 stories x 10s per card.
-    await expect(track).toHaveCSS('animation-duration', '90s');
+    // 6 stories x 10s per card.
+    await expect(track).toHaveCSS('animation-duration', '60s');
   });
 
   test.describe('with reduced motion', () => {

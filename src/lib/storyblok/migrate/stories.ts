@@ -2,13 +2,13 @@ import { MapiError, type MapiClient } from '../mapi';
 import type { Story } from '../types';
 
 /** Folders the site expects, with the content type new entries in them default to. */
-export const FOLDERS = [
+const FOLDERS = [
   { slug: 'blog', name: 'Blog', defaultRoot: 'post' },
   { slug: 'videos', name: 'Videos', defaultRoot: 'video' },
 ] as const;
 
 /** What the Management API lists for each story (no content). */
-export type RemoteStory = {
+type RemoteStory = {
   id: number;
   uuid: string;
   name: string;
@@ -40,7 +40,7 @@ export type ImportResult = {
 const trimSlashes = (slug: string) => slug.replace(/^\/+|\/+$/g, '');
 
 /** "blog/" (a folder's start page) and "blog/post" keep their folder; "home" has none. */
-export function storyKey(fullSlug: string, isStartpage = fullSlug.endsWith('/')): string {
+function storyKey(fullSlug: string, isStartpage = fullSlug.endsWith('/')): string {
   return isStartpage ? `${trimSlashes(fullSlug)}/` : trimSlashes(fullSlug);
 }
 

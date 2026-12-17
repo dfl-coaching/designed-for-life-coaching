@@ -1,6 +1,8 @@
 # Designed For Life website
 
-Next.js static site with Storyblok as the CMS, hosted free on Cloudflare Pages. The coach edits content visually in Storyblok; publishing triggers a rebuild, and the site is live about a minute later.
+> **Editing the website?** See [EDITING-GUIDE.md](EDITING-GUIDE.md): writing articles, changing pages, testimonials and videos in Storyblok, no code needed. This README is for whoever looks after the code.
+
+Next.js static site with Storyblok as the CMS, hosted free on Cloudflare Pages. The coach edits content visually in Storyblok; publishing triggers a rebuild, and the site is live about two minutes later.
 
 ## How it fits together
 
@@ -192,7 +194,3 @@ Automated tools catch roughly a third to half of real issues, so before launch a
 4. Run `npm run schema:diff`, then `npm run schema:push`.
 5. Add an example to `fixtures/stories.json` so e2e covers it.
 
-## Before launch: placeholder stories
-
-Client stories has four placeholder cards (Nick, Naminder, Suman, and a couple who train together) whose text starts with "PLACEHOLDER". Replace each with the client's own words, with their permission, or delete the card in Storyblok. Don't publish them as they are.
-# designed-for-life-coaching

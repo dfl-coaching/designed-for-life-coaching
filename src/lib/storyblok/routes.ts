@@ -1,7 +1,7 @@
 import { isWhatsAppLink, whatsappUrl } from '@/lib/whatsapp';
 import type { MultiLink, PostStory, PostSummary, Story } from './types';
 
-export const HOME_SLUG = 'home';
+const HOME_SLUG = 'home';
 export const SITE_CONFIG_SLUG = 'site-settings';
 
 const ROUTABLE_CONTENT_TYPES = new Set(['page', 'post']);
@@ -27,7 +27,7 @@ export function isRoutable(story: Story): boolean {
   return ROUTABLE_CONTENT_TYPES.has(story.content.component);
 }
 
-export function isPost(story: Story): story is PostStory {
+function isPost(story: Story): story is PostStory {
   return story.content.component === 'post';
 }
 
@@ -45,7 +45,7 @@ export function toPostSummaries(stories: readonly Story[]): PostSummary[] {
     .sort((a, b) => b.publishedOn.localeCompare(a.publishedOn));
 }
 
-export type ResolvedLink = { href: string; external: boolean };
+type ResolvedLink = { href: string; external: boolean };
 
 /** Turns a Storyblok link field into an href. Returns null for empty links so callers can skip rendering. */
 export function resolveLink(link: MultiLink | undefined): ResolvedLink | null {

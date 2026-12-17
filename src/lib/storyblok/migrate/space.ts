@@ -3,10 +3,10 @@ import { planSync, type RemoteComponent } from '../schema-sync';
 import type { MapiClient } from '../mapi';
 
 /** Blocks every new Storyblok space starts with. The site doesn't use them. */
-export const DEMO_COMPONENTS = ['grid', 'feature', 'teaser'] as const;
+const DEMO_COMPONENTS = ['grid', 'feature', 'teaser'] as const;
 
 /** Rebuild the site on these story events (Storyblok has no "saved" event). */
-export const REBUILD_EVENTS = ['story.published', 'story.unpublished', 'story.deleted', 'story.moved'] as const;
+const REBUILD_EVENTS = ['story.published', 'story.unpublished', 'story.deleted', 'story.moved'] as const;
 
 type Log = (line: string) => void;
 
@@ -38,7 +38,7 @@ export async function removeDemoComponents(client: MapiClient, { dryRun = false 
 
 type ApiKey = { id: number; access: 'public' | 'private' | string; name?: string; token: string };
 
-export type AccessTokens = { publicToken?: string; previewToken?: string; created: string[] };
+type AccessTokens = { publicToken?: string; previewToken?: string; created: string[] };
 
 /** Makes sure the space has one public token (live site) and one preview token (drafts). */
 export async function ensureAccessTokens(client: MapiClient, { dryRun = false } = {}): Promise<AccessTokens> {

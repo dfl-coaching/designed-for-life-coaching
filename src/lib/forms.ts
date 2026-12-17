@@ -3,7 +3,7 @@
  * signup. Detecting the provider from the form URL means the coach only ever pastes
  * one URL into the CMS.
  */
-export type NewsletterProvider = 'mailerlite' | 'mailchimp' | 'kit';
+type NewsletterProvider = 'mailerlite' | 'mailchimp' | 'kit';
 
 export type NewsletterFormSpec = {
   provider: NewsletterProvider;
@@ -24,7 +24,7 @@ const SPECS: Record<NewsletterProvider, Omit<NewsletterFormSpec, 'provider'>> = 
   kit: { emailField: 'email_address', hiddenFields: {}, confirmsInline: false },
 };
 
-export function detectNewsletterProvider(formAction: string): NewsletterProvider {
+function detectNewsletterProvider(formAction: string): NewsletterProvider {
   const host = hostname(formAction);
   if (host.endsWith('mailerlite.com')) return 'mailerlite';
   if (host.endsWith('list-manage.com')) return 'mailchimp';
@@ -45,7 +45,7 @@ export function isSafeFormAction(formAction: string | undefined): formAction is 
   }
 }
 
-export type SubmitResult = 'success' | 'error';
+type SubmitResult = 'success' | 'error';
 
 /**
  * Sends a signup without leaving the page. MailerLite's endpoint is not designed to be

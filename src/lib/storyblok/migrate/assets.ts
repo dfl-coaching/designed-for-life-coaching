@@ -12,7 +12,7 @@ const MIGRATABLE_IMAGE =
 const LOCAL_PREFIX = '/fixtures-media/';
 
 /** True for an image kept in the project rather than on WordPress. */
-export function isLocalImage(reference: string): boolean {
+function isLocalImage(reference: string): boolean {
   return reference.startsWith(LOCAL_PREFIX);
 }
 
@@ -23,12 +23,12 @@ const ASSET_HOSTS: Record<Region, string> = {
   ap: 'a-ap.storyblok.com',
 };
 
-export type MigratedAsset = { id: number; filename: string };
+type MigratedAsset = { id: number; filename: string };
 
 /** Old WordPress URL → the same image in Storyblok's asset library. */
-export type AssetMap = ReadonlyMap<string, MigratedAsset>;
+type AssetMap = ReadonlyMap<string, MigratedAsset>;
 
-export type RemoteAsset = { id: number; filename: string };
+type RemoteAsset = { id: number; filename: string };
 
 type SignedUpload = {
   id: number;
@@ -63,7 +63,7 @@ export function assetName(wordpressUrl: string): string {
 }
 
 /** The file name at the end of a Storyblok asset URL, for matching uploads from an earlier run. */
-export function remoteAssetName(filename: string): string {
+function remoteAssetName(filename: string): string {
   return decodeURIComponent(filename.split('/').pop() ?? '')
     .toLowerCase()
     .replace(/[^a-z0-9._-]+/g, '-')
@@ -93,7 +93,7 @@ export function rewriteAssetUrls<T>(value: T, assets: AssetMap): T {
   return walk(value) as T;
 }
 
-export type AssetMigrationResult = {
+type AssetMigrationResult = {
   assets: Map<string, MigratedAsset>;
   uploaded: string[];
   reused: string[];

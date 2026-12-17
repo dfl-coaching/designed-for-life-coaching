@@ -68,7 +68,6 @@ export type Story<C extends Blok = Blok> = {
   content: C;
 };
 
-export type PageStory = Story<BlockOf<'page'>>;
 export type PostStory = Story<BlockOf<'post'>>;
 export type SiteConfigStory = Story<BlockOf<'site_config'>>;
 export type VideoStory = Story<BlockOf<'video'>>;

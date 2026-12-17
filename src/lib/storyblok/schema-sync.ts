@@ -11,7 +11,7 @@ export type RemoteComponent = {
   schema: Record<string, Record<string, unknown>>;
 };
 
-export type SyncPlan = {
+type SyncPlan = {
   create: RemoteComponent[];
   update: (RemoteComponent & { id: number })[];
   unchanged: string[];
@@ -19,7 +19,7 @@ export type SyncPlan = {
   unmanaged: string[];
 };
 
-export function toRemoteField(field: FieldDef, pos: number): Record<string, unknown> {
+function toRemoteField(field: FieldDef, pos: number): Record<string, unknown> {
   const base: Record<string, unknown> = {
     type: field.type,
     pos,

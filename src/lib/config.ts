@@ -7,7 +7,7 @@ import { REGIONS, isRegion } from './storyblok/mapi';
 
 export type ContentVersion = 'published' | 'draft';
 
-export type AppConfig = {
+type AppConfig = {
   source: 'storyblok' | 'fixtures';
   version: ContentVersion;
   accessToken?: string;

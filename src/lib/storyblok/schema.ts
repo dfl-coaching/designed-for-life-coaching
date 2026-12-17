@@ -64,7 +64,7 @@ const SECTION_BLOCKS = [
 ] as const;
 
 /** Icons available on value cards. Drawn in src/components/blocks/ValueIcon.tsx. */
-export const VALUE_ICONS = [
+const VALUE_ICONS = [
   { name: 'Leaf (natural)', value: 'leaf' },
   { name: 'Apple (food)', value: 'apple' },
   { name: 'Kettlebell (strength)', value: 'kettlebell' },

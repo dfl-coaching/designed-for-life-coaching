@@ -23,7 +23,7 @@ export function isRegion(value: string | undefined): value is Region {
 
 export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
 
-export type MapiOptions = {
+type MapiOptions = {
   spaceId: string;
   token: string;
   region?: Region;

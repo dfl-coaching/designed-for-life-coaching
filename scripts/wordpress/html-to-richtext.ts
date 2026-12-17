@@ -11,7 +11,7 @@ import { parse, NodeType, type HTMLElement, type Node } from 'node-html-parser';
 
 type Mark = { type: 'bold' } | { type: 'italic' } | { type: 'link'; attrs: { href: string; linktype: 'url'; target: '_self' | '_blank' } };
 
-export type RichNode = {
+type RichNode = {
   type: string;
   attrs?: Record<string, unknown>;
   content?: RichNode[];
@@ -19,7 +19,7 @@ export type RichNode = {
   marks?: Mark[];
 };
 
-export type ConvertOptions = {
+type ConvertOptions = {
   /** Rewrites links and image URLs, e.g. old post URLs to their new /blog/ paths. */
   rewriteUrl?: (url: string) => string;
 };

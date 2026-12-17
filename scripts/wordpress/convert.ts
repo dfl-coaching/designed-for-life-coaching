@@ -2,13 +2,13 @@ import { decode, htmlToRichText } from './html-to-richtext';
 import type { WxrItem } from './wxr';
 
 const OLD_HOSTS = /^https?:\/\/(www\.)?designedforlifecoaching\.com/i;
-export const CANONICAL_ORIGIN = 'https://www.designedforlifecoaching.com';
+const CANONICAL_ORIGIN = 'https://www.designedforlifecoaching.com';
 
 /**
  * Where old WordPress page URLs live on the new site. Posts move under /blog/.
  * Keep in sync with the curated pages in fixtures/pages.json.
  */
-export const PAGE_REDIRECTS: Record<string, string> = {
+const PAGE_REDIRECTS: Record<string, string> = {
   '/home-2/': '/',
   '/about-2/': '/about/',
   '/about-us/': '/about/',

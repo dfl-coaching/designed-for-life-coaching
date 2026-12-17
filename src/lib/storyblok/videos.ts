@@ -1,6 +1,6 @@
 import type { Story, VideoSource, VideoStory, VideoSummary } from './types';
 
-export function isVideo(story: Story): story is VideoStory {
+function isVideo(story: Story): story is VideoStory {
   return story.content.component === 'video';
 }
 
