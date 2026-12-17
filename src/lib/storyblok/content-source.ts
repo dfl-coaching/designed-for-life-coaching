@@ -24,6 +24,7 @@ type CdnOptions = {
 export class StoryblokCdnSource implements ContentSource {
   private readonly fetchFn: FetchLike;
   private readonly perPage: number;
+  private cacheVersion?: Promise<string | undefined>;
 
   constructor(private readonly options: CdnOptions) {
     this.fetchFn = options.fetchFn ?? fetch;
@@ -49,14 +50,36 @@ export class StoryblokCdnSource implements ContentSource {
     }
   }
 
+  /**
+   * Storyblok's content API is cached. A build that starts the moment the coach presses Publish
+   * asks for the space's current content version ("cv") first, so every request in the build
+   * gets what was just published rather than a cached copy.
+   */
+  private currentVersion(): Promise<string | undefined> {
+    this.cacheVersion ??= this.send('/spaces/me', {})
+      .then(async (response) => {
+        const body = (await response.json()) as { space?: { version?: number } };
+        return body.space?.version ? String(body.space.version) : undefined;
+      })
+      .catch(() => undefined);
+    return this.cacheVersion;
+  }
+
   private async request(path: string, params: Record<string, string> = {}): Promise<Response> {
+    const cv = await this.currentVersion();
+    return this.send(path, { ...params, ...(cv && { cv }) });
+  }
+
+  private async send(path: string, params: Record<string, string>): Promise<Response> {
     const query = new URLSearchParams({
       token: this.options.accessToken,
       version: this.options.version,
       ...params,
     });
     const url = `${this.options.apiBase}${path}?${query}`;
-    const response = await this.fetchFn(url, { cache: 'no-store' });
+    // No cache option: Next.js then fetches once while building the static pages. Forcing
+    // "no-store" makes a static export fail ("couldn't be rendered statically").
+    const response = await this.fetchFn(url);
 
     if (!response.ok && response.status !== 404) {
       // Never echo the URL: it contains the access token.

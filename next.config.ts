@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
   // Storyblok's image service does the resizing; see src/lib/storyblok/image.ts.
   images: { unoptimized: true },
   reactStrictMode: true,
+  // tests/build/cdn-build.mjs builds with several workers, like Cloudflare, because some
+  // static-export errors only show up when pages render in parallel.
+  ...(process.env.NEXT_BUILD_CPUS && { experimental: { cpus: Number(process.env.NEXT_BUILD_CPUS) } }),
 };
 
 export default nextConfig;

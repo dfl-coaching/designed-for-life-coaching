@@ -142,6 +142,10 @@ How they behave:
 
 Every image in an article is shown at the same width in a 3:2 frame, cropped from the centre, with a border and shadow. If a crop cuts off something important, re-crop that image in Storyblok's image editor.
 
+## Build check against Storyblok
+
+`npm run test:build:cdn` builds the site the way Cloudflare does: with 3 workers, reading content over HTTP from a local stand-in for Storyblok's content API. Run it after changing how content is fetched. The fixture builds read files directly, so they can't catch problems in that path.
+
 ## Search (SEO)
 
 - **Business details** for search engines live in `src/lib/business.ts`: name, phone (the WhatsApp number), email, the gym address (KISS Gyms Milton Keynes, MK5 8HL), area served, coaches and services. Keep them identical to Google Business Profile and Instagram.

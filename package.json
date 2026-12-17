@@ -6,6 +6,7 @@
     "dev:fixtures": "cross-env CONTENT_SOURCE=fixtures next dev",
     "build": "next build",
     "build:fixtures": "cross-env CONTENT_SOURCE=fixtures next build",
+    "test:build:cdn": "node tests/build/cdn-build.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
