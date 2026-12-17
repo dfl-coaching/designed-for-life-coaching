@@ -1,8 +1,20 @@
 import { imageSize } from 'image-size';
 import type { FetchLike, MapiClient, Region } from '../mapi';
 
-/** Every image the old WordPress site serves from its uploads folder. */
-const WORDPRESS_UPLOAD = /https?:\/\/(?:www\.)?designedforlifecoaching\.com\/wp-content\/uploads\/[^\s"'<>)\\]+/g;
+/**
+ * Images to copy into Storyblok: everything the old WordPress site serves from its uploads
+ * folder, and new images kept in the project under public/fixtures-media/ (referenced in the
+ * fixtures as "/fixtures-media/…", which also lets local fixture builds show them).
+ */
+const MIGRATABLE_IMAGE =
+  /https?:\/\/(?:www\.)?designedforlifecoaching\.com\/wp-content\/uploads\/[^\s"'<>)\\]+|(?<![\w.:/-])\/fixtures-media\/[^\s"'<>)\\]+/g;
+
+const LOCAL_PREFIX = '/fixtures-media/';
+
+/** True for an image kept in the project rather than on WordPress. */
+export function isLocalImage(reference: string): boolean {
+  return reference.startsWith(LOCAL_PREFIX);
+}
 
 const ASSET_HOSTS: Record<Region, string> = {
   eu: 'a.storyblok.com',
@@ -27,7 +39,7 @@ type SignedUpload = {
 
 /** Finds every WordPress image referenced anywhere in the content, without duplicates. */
 export function collectImageUrls(content: unknown): string[] {
-  return [...new Set(JSON.stringify(content).match(WORDPRESS_UPLOAD) ?? [])].sort();
+  return [...new Set(JSON.stringify(content).match(MIGRATABLE_IMAGE) ?? [])].sort();
 }
 
 /**
@@ -36,6 +48,10 @@ export function collectImageUrls(content: unknown): string[] {
  * "…/uploads/2024/02/Squat.png" → "2024-02-squat.png"
  */
 export function assetName(wordpressUrl: string): string {
+  if (isLocalImage(wordpressUrl)) {
+    const file = wordpressUrl.slice(LOCAL_PREFIX.length).split('/').join('-');
+    return `site-${file}`.toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/-+/g, '-');
+  }
   const path = new URL(wordpressUrl).pathname.replace(/^\/wp-content\/uploads\//, '');
   const parts = decodeURIComponent(path).split('/');
   const file = parts.pop()!;
@@ -60,7 +76,7 @@ export function remoteAssetName(filename: string): string {
  * Returns a new value; the input is not changed.
  */
 export function rewriteAssetUrls<T>(value: T, assets: AssetMap): T {
-  const swapString = (text: string): string => text.replace(WORDPRESS_UPLOAD, (url) => assets.get(url)?.filename ?? url);
+  const swapString = (text: string): string => text.replace(MIGRATABLE_IMAGE, (url) => assets.get(url)?.filename ?? url);
 
   const walk = (node: unknown): unknown => {
     if (typeof node === 'string') return swapString(node);
@@ -90,6 +106,8 @@ type MigrateOptions = {
   urls: readonly string[];
   /** Downloads from WordPress and uploads to Storyblok's storage (not the Management API). */
   fetchFn?: FetchLike;
+  /** Reads an image kept in the project, given its "/fixtures-media/…" reference. */
+  readLocal?: (reference: string) => Promise<Uint8Array>;
   dryRun?: boolean;
   log?: (line: string) => void;
 };
@@ -98,7 +116,7 @@ type MigrateOptions = {
  * Copies each image into Storyblok, skipping any already uploaded by an earlier run.
  * A failed image is reported and left pointing at WordPress; the rest carry on.
  */
-export async function migrateAssets({ client, region, urls, fetchFn = fetch, dryRun = false, log = () => {} }: MigrateOptions): Promise<AssetMigrationResult> {
+export async function migrateAssets({ client, region, urls, fetchFn = fetch, readLocal, dryRun = false, log = () => {} }: MigrateOptions): Promise<AssetMigrationResult> {
   const result: AssetMigrationResult = { assets: new Map(), uploaded: [], reused: [], failed: [] };
 
   const existing = new Map<string, RemoteAsset>();
@@ -131,7 +149,7 @@ export async function migrateAssets({ client, region, urls, fetchFn = fetch, dry
     }
 
     try {
-      result.assets.set(url, await uploadOne({ client, region, url, name, fetchFn }));
+      result.assets.set(url, await uploadOne({ client, region, url, name, fetchFn, readLocal }));
       result.uploaded.push(url);
       log(`  Image ${index + 1}/${urls.length}: ${name}`);
     } catch (error) {
@@ -143,10 +161,22 @@ export async function migrateAssets({ client, region, urls, fetchFn = fetch, dry
   return result;
 }
 
-async function uploadOne({ client, region, url, name, fetchFn }: { client: MapiClient; region: Region; url: string; name: string; fetchFn: FetchLike }): Promise<MigratedAsset> {
+type UploadOne = { client: MapiClient; region: Region; url: string; name: string; fetchFn: FetchLike; readLocal?: (reference: string) => Promise<Uint8Array> };
+
+async function readImage({ url, fetchFn, readLocal }: Pick<UploadOne, 'url' | 'fetchFn' | 'readLocal'>): Promise<{ bytes: Uint8Array; type: string }> {
+  if (isLocalImage(url)) {
+    if (!readLocal) throw new Error('no way to read images kept in the project');
+    const bytes = await readLocal(url);
+    const format = imageSize(bytes).type;
+    return { bytes, type: `image/${format === 'jpg' ? 'jpeg' : format}` };
+  }
   const download = await fetchFn(url);
   if (!download.ok) throw new Error(`download failed with ${download.status}`);
-  const bytes = new Uint8Array(await download.arrayBuffer());
+  return { bytes: new Uint8Array(await download.arrayBuffer()), type: download.headers.get('content-type') ?? 'application/octet-stream' };
+}
+
+async function uploadOne({ client, region, url, name, fetchFn, readLocal }: UploadOne): Promise<MigratedAsset> {
+  const { bytes, type } = await readImage({ url, fetchFn, readLocal });
   const { width, height } = imageSize(bytes);
 
   // 1. Ask Storyblok where to put the file. The size goes into the asset's URL, which the
@@ -156,7 +186,7 @@ async function uploadOne({ client, region, url, name, fetchFn }: { client: MapiC
   // 2. Send the file straight to storage with the signed fields.
   const form = new FormData();
   for (const [key, value] of Object.entries(signed.fields)) form.append(key, value);
-  form.append('file', new Blob([bytes], { type: download.headers.get('content-type') ?? 'application/octet-stream' }), name);
+  form.append('file', new Blob([Uint8Array.from(bytes)], { type }), name);
   const upload = await fetchFn(signed.post_url, { method: 'POST', body: form });
   if (!upload.ok) throw new Error(`upload to storage failed with ${upload.status}`);
 

@@ -9,7 +9,7 @@ import type { Story } from '@/lib/storyblok/types';
 import fixturePages from '../../fixtures/pages.json';
 import fixturePosts from '../../fixtures/posts.json';
 import fixtureVideos from '../../fixtures/videos.json';
-import { FakeStoryblok } from './fake-storyblok';
+import { FakeStoryblok, TINY_PNG } from './fake-storyblok';
 
 const WP = 'https://www.designedforlifecoaching.com/wp-content/uploads';
 const allFixtures = [...fixturePages, ...fixturePosts, ...fixtureVideos] as unknown as Story[];
@@ -54,7 +54,7 @@ describe('images', () => {
     const urls = collectImageUrls(allFixtures.map((story) => story.content));
     expect(urls.length).toBeGreaterThan(150);
     expect(new Set(urls).size).toBe(urls.length);
-    expect(urls.every((url) => url.startsWith(`${WP}/`))).toBe(true);
+    expect(urls.every((url) => url.startsWith(`${WP}/`) || url.startsWith('/fixtures-media/'))).toBe(true);
   });
 
   it('names each image after its WordPress folder date, so same-named files never collide', () => {
@@ -86,6 +86,18 @@ describe('images', () => {
     const error = await migrateAssets({ client, region: 'eu', urls: [`${WP}/2024/02/one.png`], fetchFn: fake.fetch }).catch((caught: unknown) => caught);
     expect(String(error)).toContain('Stopped so nothing is uploaded twice');
     expect(fake.uploads).toEqual([]);
+  });
+
+  it('uploads images kept in the project as well as WordPress ones', async () => {
+    const { fake, client } = setup();
+    const local = '/fixtures-media/testimonials/back-pain-client.jpg';
+    expect(collectImageUrls({ photo: { filename: local }, other: `${WP}/2024/02/one.png` })).toEqual([local, `${WP}/2024/02/one.png`]);
+
+    const reads: string[] = [];
+    const result = await migrateAssets({ client, region: 'eu', urls: [local], fetchFn: fake.fetch, readLocal: async (ref) => (reads.push(ref), TINY_PNG) });
+    expect(reads).toEqual([local]);
+    expect(result.assets.get(local)!.filename).toMatch(/\/2x3\/.+\/site-testimonials-back-pain-client\.jpg$/);
+    expect(rewriteAssetUrls({ photo: { filename: local, alt: 'x' } }, result.assets).photo.filename).toBe(result.assets.get(local)!.filename);
   });
 
   it('points content at the new images, giving asset fields their library id', () => {

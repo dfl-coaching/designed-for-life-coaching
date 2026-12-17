@@ -17,6 +17,7 @@
  * Reads .env.local. Needs STORYBLOK_SPACE_ID and STORYBLOK_MANAGEMENT_TOKEN; see .env.example.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { MapiClient, MapiError, isRegion, type Region } from '../src/lib/storyblok/mapi';
 import { collectImageUrls, migrateAssets, rewriteAssetUrls } from '../src/lib/storyblok/migrate/assets';
@@ -67,8 +68,9 @@ async function main(): Promise<void> {
   step('4 to 6. Images and content');
   const stories = FIXTURES.flatMap((file) => JSON.parse(readFileSync(resolve(ROOT, file), 'utf8')) as Story[]);
   const urls = collectImageUrls(stories.map((story) => story.content));
-  log(`  ${urls.length} images to copy from WordPress (already copied ones are skipped).`);
-  const images = await migrateAssets({ client, region, urls, dryRun, log });
+  log(`  ${urls.length} images to copy into Storyblok (already copied ones are skipped).`);
+  const readLocal = async (reference: string) => new Uint8Array(await readFile(resolve(ROOT, 'public', reference.replace(/^\//, ''))));
+  const images = await migrateAssets({ client, region, urls, readLocal, dryRun, log });
   const migrated = stories.map((story) => ({ ...story, content: rewriteAssetUrls(story.content, images.assets) }));
   const content = await importStories({ client, stories: migrated, dryRun, log });
   log(`  Folders: ${[...content.folders.created, ...content.folders.existing].join(', ')}`);
@@ -109,7 +111,7 @@ async function main(): Promise<void> {
     log('  Send this list to whoever looks after the code; the rest of the site imported fine.');
   }
   if (images.failed.length) {
-    log(`  ${images.failed.length} image(s) could not be copied and still load from WordPress:`);
+    log(`  ${images.failed.length} image(s) could not be copied into Storyblok:`);
     for (const { url, reason } of images.failed) log(`    ${url} (${reason})`);
     log('  Run the command again to retry them.');
   }

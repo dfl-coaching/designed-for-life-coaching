@@ -573,6 +573,18 @@
               }
             },
             {
+              "_uid": "back-pain-client",
+              "component": "testimonial",
+              "quote": "Louis has been fantastic in helping me tackle my lower back pain. After over two years of struggling to find a solution, he developed a targeted plan tailored to my needs, combining mobility, strengthening and stretching exercises. He has an excellent understanding of how the body works as a whole, particularly spinal and back anatomy, and helped me understand the root cause of my pain rather than just managing the symptoms. Thanks to Louis, I'm back in the gym with renewed confidence.",
+              "name": "",
+              "detail": "Lower back pain, back in the gym",
+              "photo": {
+                "id": null,
+                "filename": "/fixtures-media/testimonials/back-pain-client.jpg",
+                "alt": "Louis with a client at KISS Gyms Milton Keynes"
+              }
+            },
+            {
               "_uid": "placeholder-1",
               "component": "testimonial",
               "quote": "PLACEHOLDER: replace with Nick's transformation journey, in their own words, before going live.",

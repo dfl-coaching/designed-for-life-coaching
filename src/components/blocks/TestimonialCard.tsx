@@ -12,7 +12,7 @@ export function TestimonialCard({ item }: { item: BlockOf<'testimonial'> }) {
       <figcaption className={styles.caption}>
         <Img asset={item.photo} sizes="3rem" className={styles.photo} />
         <span>
-          <span className={styles.name}>{item.name}</span>
+          {item.name && <span className={styles.name}>{item.name}</span>}
           {item.detail && <span className={styles.detail}>{item.detail}</span>}
         </span>
       </figcaption>

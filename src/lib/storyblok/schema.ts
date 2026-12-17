@@ -221,7 +221,7 @@ export const blocks = {
     previewField: 'name',
     fields: {
       quote: { type: 'textarea', required: true },
-      name: { type: 'text', required: true },
+      name: { type: 'text', description: 'Client name or first name. Leave empty if the client prefers not to be named.' },
       detail: { type: 'text', description: 'e.g. "Strength programme, 6 months".' },
       photo: { type: 'asset' },
     },
