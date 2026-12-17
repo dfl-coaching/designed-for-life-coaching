@@ -9,7 +9,7 @@ export const WHATSAPP = {
   /** International format, digits only: country code (44 for the UK) without the leading 0. */
   number: '447795348663',
   /** Text that appears in the visitor's message box, ready to send. Plain text, no encoding needed. */
-  message: "Hi Louis and Delphine, I'd like to find out more about coaching.",
+  message: "Hi Louis, I found you through your website and I'd like to find out more about personal training. Could we arrange a chat?",
 } as const;
 
 /** Builds the wa.me link that opens a chat with the coaches, message pre-filled. */
