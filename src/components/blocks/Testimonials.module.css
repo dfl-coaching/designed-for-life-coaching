@@ -2,11 +2,13 @@
   margin-bottom: var(--space-l);
 }
 
-/* Grid layout: a swipeable row on phones, a grid on larger screens. */
+/* Grid layout: a swipeable row on phones, a wrapping row on larger screens. */
 .strip {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: min(85%, 26rem);
+  /* Each card is as tall as its own text, not the longest one. */
+  align-items: start;
   gap: var(--space-m);
   /* Room around the cards so their shadows aren't clipped by the scroll area. */
   padding: var(--space-xs) var(--space-2xs) var(--space-l);
@@ -22,11 +24,19 @@
   outline-offset: 6px;
 }
 
+/* Wider screens: cards share each row in proportion to their quote length, so a long
+   quote gets a wide card and every card in the row ends up a similar, modest height. */
 @media (min-width: 960px) {
   .strip {
-    grid-auto-flow: row;
-    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
     overflow: visible;
+  }
+
+  .strip > .item {
+    flex: var(--card-grow, 1) 1 0;
+    min-width: 16rem;
   }
 }
 
@@ -64,8 +74,60 @@
 .quote {
   flex: 1;
   margin: 0;
-  font-size: var(--step-1);
-  line-height: 1.45;
+  font-size: var(--step-0-5);
+  line-height: 1.5;
+}
+
+/* Phones: long quotes show their first lines, with a button for the rest. */
+.more {
+  display: none;
+}
+
+@media (max-width: 639.98px) {
+  .figure {
+    padding: var(--space-m);
+  }
+
+  .figure::before {
+    left: var(--space-m);
+  }
+
+  .quote[data-clamped] p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 7;
+    line-clamp: 7;
+    overflow: hidden;
+  }
+
+  .more {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    min-height: 2.75rem;
+    margin-top: var(--space-2xs);
+    padding: 0;
+    font: inherit;
+    font-weight: 700;
+    color: var(--color-link, var(--color-text));
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+}
+
+@media (min-width: 640px) {
+  .quote {
+    font-size: var(--step-1);
+    line-height: 1.45;
+  }
+
+  .figure[data-long] .quote {
+    font-size: var(--step-0-5);
+    line-height: 1.5;
+  }
 }
 
 .quote p::before {
@@ -138,6 +200,8 @@
 
 .track {
   display: flex;
+  /* Each card is as tall as its own text, not the longest one. */
+  align-items: flex-start;
   gap: var(--space-m);
   width: max-content;
   margin: 0;
@@ -147,7 +211,8 @@
 
 .slide {
   flex: 0 0 auto;
-  width: min(80vw, 24rem);
+  /* Width follows the quote length (set per card); never wider than the phone screen. */
+  width: min(82vw, var(--card-width, 24rem));
   scroll-snap-align: start;
 }
 

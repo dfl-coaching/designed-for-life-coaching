@@ -1,7 +1,7 @@
 import { storyblokEditable } from '@storyblok/js';
 import type { BlockOf } from '@/lib/storyblok/types';
 import { Section, headingId } from '../Section';
-import { TestimonialCard } from './TestimonialCard';
+import { TestimonialCard, cardSizeStyle } from './TestimonialCard';
 import { TestimonialCarousel } from './TestimonialCarousel';
 import type { BlockProps } from './types';
 import styles from './Testimonials.module.css';
@@ -27,7 +27,7 @@ export function Testimonials({ blok }: BlockProps<'testimonials'>) {
       ) : (
         <ul className={styles.strip} role="list" tabIndex={0} aria-label={label}>
           {items.map((item) => (
-            <li key={item._uid} {...storyblokEditable(item)} className={styles.item}>
+            <li key={item._uid} {...storyblokEditable(item)} className={styles.item} style={cardSizeStyle(item)}>
               <TestimonialCard item={item} />
             </li>
           ))}

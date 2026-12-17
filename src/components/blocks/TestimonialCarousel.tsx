@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type CSSProperties } from 'react';
 import type { BlockOf } from '@/lib/storyblok/types';
-import { TestimonialCard } from './TestimonialCard';
+import { TestimonialCard, cardSizeStyle } from './TestimonialCard';
 import styles from './Testimonials.module.css';
 
 type TestimonialCarouselProps = {
@@ -44,13 +44,13 @@ export function TestimonialCarousel({ items, label, editable }: TestimonialCarou
       <div className={styles.viewport} tabIndex={0} role="region" aria-label={`${label}: moving strip`}>
         <ul className={styles.track} role="list">
           {items.map((item, index) => (
-            <li key={item._uid} {...editable[index]} className={styles.slide}>
+            <li key={item._uid} {...editable[index]} className={styles.slide} style={cardSizeStyle(item)}>
               <TestimonialCard item={item} />
             </li>
           ))}
           {/* Duplicate set for a seamless loop; shown only while the strip moves. */}
           {items.map((item) => (
-            <li key={`${item._uid}-copy`} className={`${styles.slide} ${styles.copy}`} aria-hidden="true">
+            <li key={`${item._uid}-copy`} className={`${styles.slide} ${styles.copy}`} style={cardSizeStyle(item)} aria-hidden="true" inert>
               <TestimonialCard item={item} />
             </li>
           ))}
