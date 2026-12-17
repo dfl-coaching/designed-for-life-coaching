@@ -585,6 +585,13 @@
               }
             },
             {
+              "_uid": "suman",
+              "component": "testimonial",
+              "quote": "I've been training with Louis for over a year now, and I've honestly never felt stronger! My friends and team love following my strength training journey, and I couldn't have done any of it without his support and encouragement. As a full-time working mum, my weeks are always a juggling act, but Louis is a star at fitting sessions around my schedule so I can keep hitting my goals. When I hurt a nerve near my triceps recently, he adapted my training to help me recover. His understanding of how muscles and nerves work together is amazing, and with his fascia stretching techniques my nerve injury cleared up like magic! I've never met a PT who knows as much as Louis. He's simply the best.",
+              "name": "Suman",
+              "detail": "Strength training and nerve injury recovery"
+            },
+            {
               "_uid": "placeholder-1",
               "component": "testimonial",
               "quote": "PLACEHOLDER: replace with Nick's transformation journey, in their own words, before going live.",
@@ -597,13 +604,6 @@
               "quote": "PLACEHOLDER: replace with Naminder's strength after injury, in their own words, before going live.",
               "name": "Naminder",
               "detail": "Strength after injury"
-            },
-            {
-              "_uid": "placeholder-3",
-              "component": "testimonial",
-              "quote": "PLACEHOLDER: replace with Suman's fitness journey, in their own words, before going live.",
-              "name": "Suman",
-              "detail": "Fitness journey"
             },
             {
               "_uid": "placeholder-4",
